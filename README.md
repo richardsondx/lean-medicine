@@ -22,9 +22,9 @@ Medicine in Lean libraries: 1. This repo is the first library for this field in 
 
 The chart sorts the 50 bench problems for medicine, in 7 subfields. Each problem sits in exactly one set.
 
-- Medicine in Lean covers: 9 problems.
+- Medicine in Lean covers: 13 problems.
 - Other Lean work covers: 0 problems.
-- Neither covers (the gap): 41 problems.
+- Neither covers (the gap): 37 problems.
 
 Who the other work is: no other Lean project was found for this field.
 

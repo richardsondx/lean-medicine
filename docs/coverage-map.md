@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-medicine.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 9. Other Lean work covers 0. Neither covers (the gap) 41. Total 50.
+Counts: Science in Lean covers 13. Other Lean work covers 0. Neither covers (the gap) 37. Total 50.
 
 Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
 
@@ -24,10 +24,10 @@ Unverified note: Mathlib holds general probability and statistics. No Lean libra
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
 | 8 | Blood glucose feedback loop | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave2, GlucoseState, GlucoseHormone, hormoneFor, correctedState, glucoseAfterInsulin, glucoseAfterGlucagon, high_triggers_insulin, low_triggers_glucagon, normal_triggers_no_hormone, insulin_and_glucagon_differ, feedback_restores_high, feedback_restores_low, feedback_always_normal, insulin_lowers_glucose, glucagon_raises_glucose |
-| 9 | Temperature control loop sign | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 10 | Blood pressure baroreflex | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 11 | Inflammation step order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 12 | Cancer growth doubling | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 9 | Temperature control loop sign | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave3, TempState, TempEffector, effectorFor, tempCorrection, tempCorrectedState, cold_triggers_shivering, hot_triggers_sweating, cold_correction_positive, hot_correction_negative, temp_corrections_opposite_sign, temp_feedback_always_normal |
+| 10 | Blood pressure baroreflex | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave3, PressureState, PressureResponse, responseFor, pressureCorrection, pressureCorrectedState, low_pressure_raises, high_pressure_lowers, low_correction_positive, high_correction_negative, baroreflex_always_normal |
+| 11 | Inflammation step order | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave3, InflammationStep, inflammationSteps, inflammationPos, nextInflammationStep, inflammation_length, inflammation_starts_at_vasodilation, vasodilation_before_permeability, migration_before_phagocytosis, resolution_is_last_inflammation, phagocytosis_leads_to_resolution |
+| 12 | Cancer growth doubling | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave3, cellsAfterDoublings, no_doubling_keeps_count, one_doubling_doubles, three_doublings_give_eight, ten_doublings_give_1024, doubling_multiplies_by_two, growth_positive_after_doublings |
 | 13 | Autoimmune target error | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 14 | Tissue repair phases | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 
