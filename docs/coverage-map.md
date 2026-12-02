@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-medicine.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 1. Other Lean work covers 0. Neither covers (the gap) 49. Total 50.
+Counts: Science in Lean covers 5. Other Lean work covers 0. Neither covers (the gap) 45. Total 50.
 
 Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
 
@@ -11,10 +11,10 @@ Unverified note: Mathlib holds general probability and statistics. No Lean libra
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 1 | Organ systems and their parts | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 2 | Blood flow circuit order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 3 | Breathing gas exchange gradient | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 4 | Kidney filtration balance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 1 | Organ systems and their parts | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02, OrganSystem, Organ, systemOf, allSystems, allSystems_count, heart_system, lung_system, kidney_system, brain_system |
+| 2 | Blood flow circuit order | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02, Station, bloodCircuit, stationPos, nextStation, circuit_length, circuit_starts_at_right_atrium, lungs_after_right_ventricle, lungs_before_left_side, right_side_before_lungs, circuit_wraps_from_body |
+| 3 | Breathing gas exchange gradient | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02, alveolarOxygen, venousOxygen, oxygenGradient, carbonDioxideGradient, oxygen_gradient_value, oxygen_gradient_positive, co2_gradient_value, co2_gradient_positive, oxygen_moves_into_blood, co2_moves_out_of_blood |
+| 4 | Kidney filtration balance | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02, netFiltrationPressure, filteredPerDay, reabsorbedPerDay, urinePerDay, net_filtration_pressure_value, net_filtration_pressure_positive, urine_per_day_value, filtration_balance, filtration_fraction_fifth |
 | 5 | Heart output from rate and volume | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 6 | Nerve conduction to muscle | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 7 | Bone growth plate order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
