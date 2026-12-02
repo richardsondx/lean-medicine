@@ -6,6 +6,16 @@
 
 Medicine in Lean: checked definitions for doses, tests, risk, and trials. This library states and checks claims. It gives no medical advice.
 
+## Where it sits
+
+| **UPSTREAM** · [Mathlib](https://github.com/leanprover-community/mathlib4) ↑ |
+| --- |
+| Mathlib gives the base: probability and statistics. This library builds on that base. |
+| **THIS PROGRAM** · [Science in Lean](https://github.com/richardsondx/science-in-lean) |
+| This library is one of the nine libraries of Science in Lean. The floor of medicine comes first. |
+| **ADJACENT** · [Physics in Lean](https://github.com/richardsondx/physics-in-lean) → · [Physlib](https://github.com/leanprover-community/physlib) → · [CSLib](https://github.com/leanprover/cslib) → · [lean-neuroscience](https://github.com/richardsondx/lean-neuroscience) → · [lean-biology](https://github.com/richardsondx/lean-biology) → |
+| Physics in Lean, Physlib, and CSLib cover physics and computer science. Neuroscience owns brain mechanisms, medicine owns care and treatment. This library is separate from all of them. It builds the checked layer for doses, tests, risk, and trials. |
+
 ## Part of Science in Lean
 
 This project is part of [Science in Lean](https://github.com/richardsondx/science-in-lean). Science in Lean builds the Lean libraries that the sciences need. Lean checks every definition in the program.
