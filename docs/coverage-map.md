@@ -1,0 +1,97 @@
+# Coverage map data: Medicine
+
+Date: 2 Dec 2026.
+Repo: richardsondx/lean-medicine.
+Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
+Counts: Science in Lean covers 1. Other Lean work covers 0. Neither covers (the gap) 49. Total 50.
+
+Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
+
+## Anatomy and physiology (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 1 | Organ systems and their parts | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 2 | Blood flow circuit order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 3 | Breathing gas exchange gradient | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 4 | Kidney filtration balance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 5 | Heart output from rate and volume | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 6 | Nerve conduction to muscle | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 7 | Bone growth plate order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Homeostasis and pathology (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 8 | Blood glucose feedback loop | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 9 | Temperature control loop sign | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 10 | Blood pressure baroreflex | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 11 | Inflammation step order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 12 | Cancer growth doubling | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 13 | Autoimmune target error | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 14 | Tissue repair phases | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Infection and immunity in care (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 15 | Pathogen growth in a host | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 16 | Fever response curve | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 17 | Vaccine memory protection | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 18 | Antibiotic choice by sensitivity test | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 19 | Sepsis warning score | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 20 | Herd protection threshold | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 21 | Resistance from an incomplete course | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Drugs and dose (8)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 22 | Dose response curve form | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 23 | Drug half-life and clearance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 24 | Therapeutic window width | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 25 | First pass metabolism share | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 26 | Drug interaction adds risk | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 27 | Weight based dose scaling | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 28 | Loading dose from distribution volume | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 29 | Clearance from kidney function | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Measurement and diagnosis (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 30 | Test outcome counts, the total | Science in Lean covers | richardsondx/lean-medicine, Floor.lean landed file, OutcomeCounts.total, the empty count total proved equal to zero |
+| 31 | Sensitivity from outcome counts | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 32 | Specificity from outcome counts | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 33 | Predictive value depends on prevalence | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 34 | Reference range central share | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 35 | Blood pressure category order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 36 | Imaging contrast timing | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Trials and evidence (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 37 | Random allocation balance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 38 | Blinding removes a bias path | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 39 | Sample size for an effect | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 40 | Confidence interval width rule | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 41 | Limits of the p value | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 42 | Survival curve step form | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 43 | Number needed to treat | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Populations and prevention (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 44 | Incidence and prevalence counts | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 45 | Screening lead time bias | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 46 | Risk ratio from a two-by-two table | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 47 | Vaccine coverage threshold | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 48 | Nutrition deficiency signs | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 49 | Genetic disease risk from parents | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 50 | Prevention cost per case avoided | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Counting rule
+
+Rule: ours means a landed Science in Lean library states the bench task or a recorded schema form of that bench task's class. Other Lean means a named Lean project outside Science in Lean holds a library start for that bench domain. Neither means the rest. Each problem sits in exactly one set. Source: the bench is defined by Science in Lean for this field, from COVERAGE-MEDICINE.md and standard textbook structure, 2 Dec 2026. There is no OpenRSI bench for this field, and no external bench is implied.
