@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-medicine.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 5. Other Lean work covers 0. Neither covers (the gap) 45. Total 50.
+Counts: Science in Lean covers 9. Other Lean work covers 0. Neither covers (the gap) 41. Total 50.
 
 Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
 
@@ -15,15 +15,15 @@ Unverified note: Mathlib holds general probability and statistics. No Lean libra
 | 2 | Blood flow circuit order | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02, Station, bloodCircuit, stationPos, nextStation, circuit_length, circuit_starts_at_right_atrium, lungs_after_right_ventricle, lungs_before_left_side, right_side_before_lungs, circuit_wraps_from_body |
 | 3 | Breathing gas exchange gradient | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02, alveolarOxygen, venousOxygen, oxygenGradient, carbonDioxideGradient, oxygen_gradient_value, oxygen_gradient_positive, co2_gradient_value, co2_gradient_positive, oxygen_moves_into_blood, co2_moves_out_of_blood |
 | 4 | Kidney filtration balance | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02, netFiltrationPressure, filteredPerDay, reabsorbedPerDay, urinePerDay, net_filtration_pressure_value, net_filtration_pressure_positive, urine_per_day_value, filtration_balance, filtration_fraction_fifth |
-| 5 | Heart output from rate and volume | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 6 | Nerve conduction to muscle | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 7 | Bone growth plate order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 5 | Heart output from rate and volume | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave2, cardiacOutput, restingHeartRate, restingStrokeVolume, restingCardiacOutput, resting_cardiac_output_value, resting_cardiac_output_positive, cardiac_output_at_100, doubling_rate_doubles_output, zero_rate_zero_output |
+| 6 | Nerve conduction to muscle | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave2, NerveStep, nervePathway, nerveStepPos, nextNerveStep, nerve_pathway_length, nerve_pathway_starts_at_cortex, junction_leads_to_muscle, cortex_before_muscle, junction_before_muscle, cord_between_cortex_and_nerve |
+| 7 | Bone growth plate order | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave2, GrowthZone, growthPlate, growthZonePos, nextGrowthZone, growth_plate_length, growth_plate_starts_at_resting, proliferative_before_hypertrophic, hypertrophic_before_calcification, ossification_is_last, calcification_leads_to_ossification |
 
 ## Homeostasis and pathology (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 8 | Blood glucose feedback loop | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 8 | Blood glucose feedback loop | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave2, GlucoseState, GlucoseHormone, hormoneFor, correctedState, glucoseAfterInsulin, glucoseAfterGlucagon, high_triggers_insulin, low_triggers_glucagon, normal_triggers_no_hormone, insulin_and_glucagon_differ, feedback_restores_high, feedback_restores_low, feedback_always_normal, insulin_lowers_glucose, glucagon_raises_glucose |
 | 9 | Temperature control loop sign | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 10 | Blood pressure baroreflex | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 11 | Inflammation step order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |

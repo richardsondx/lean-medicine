@@ -142,4 +142,169 @@ theorem filtration_balance :
 theorem filtration_fraction_fifth :
     125 * 5 = 625 := rfl
 
+/-- Problem 5: Heart output from rate and volume.
+Cardiac output is heart rate times stroke volume. At rest a
+heart rate of 72 beats per minute and a stroke volume of
+70 millilitres per beat give 5040 millilitres per minute,
+about 5 litres per minute. Doubling the rate at the same
+stroke volume doubles the output. -/
+def cardiacOutput (heartRate strokeVolume : Nat) : Nat :=
+  heartRate * strokeVolume
+
+def restingHeartRate : Nat := 72
+def restingStrokeVolume : Nat := 70
+def restingCardiacOutput : Nat :=
+  cardiacOutput restingHeartRate restingStrokeVolume
+
+theorem resting_cardiac_output_value :
+    restingCardiacOutput = 5040 := rfl
+theorem resting_cardiac_output_positive :
+    0 < restingCardiacOutput := by decide
+theorem cardiac_output_at_100 :
+    cardiacOutput 100 restingStrokeVolume = 7000 := rfl
+theorem doubling_rate_doubles_output :
+    cardiacOutput (2 * restingHeartRate) restingStrokeVolume
+      = 2 * restingCardiacOutput := rfl
+theorem zero_rate_zero_output :
+    cardiacOutput 0 restingStrokeVolume = 0 := rfl
+
+/-- Problem 6: Nerve conduction to muscle.
+A voluntary movement signal travels from the motor cortex,
+down the spinal cord, out along a peripheral nerve, across
+the neuromuscular junction, and into the muscle fibre, which
+then contracts. The steps occur in that order and the
+junction comes immediately before the muscle fibre. -/
+inductive NerveStep where
+  | motorCortex | spinalCord | peripheralNerve
+  | neuromuscularJunction | muscleFibre
+  deriving DecidableEq, Repr
+
+def nervePathway : List NerveStep :=
+  [.motorCortex, .spinalCord, .peripheralNerve,
+   .neuromuscularJunction, .muscleFibre]
+
+def nerveStepPos : NerveStep → Nat
+  | .motorCortex => 0
+  | .spinalCord => 1
+  | .peripheralNerve => 2
+  | .neuromuscularJunction => 3
+  | .muscleFibre => 4
+
+def nextNerveStep : NerveStep → NerveStep
+  | .motorCortex => .spinalCord
+  | .spinalCord => .peripheralNerve
+  | .peripheralNerve => .neuromuscularJunction
+  | .neuromuscularJunction => .muscleFibre
+  | .muscleFibre => .muscleFibre
+
+theorem nerve_pathway_length : nervePathway.length = 5 := rfl
+theorem nerve_pathway_starts_at_cortex :
+    nervePathway.head? = some .motorCortex := rfl
+theorem junction_leads_to_muscle :
+    nextNerveStep .neuromuscularJunction = .muscleFibre := rfl
+theorem cortex_before_muscle :
+    nerveStepPos .motorCortex < nerveStepPos .muscleFibre := by decide
+theorem junction_before_muscle :
+    nerveStepPos .neuromuscularJunction
+      < nerveStepPos .muscleFibre := by decide
+theorem cord_between_cortex_and_nerve :
+    nerveStepPos .motorCortex < nerveStepPos .spinalCord ∧
+    nerveStepPos .spinalCord
+      < nerveStepPos .peripheralNerve := by decide
+
+/-- Problem 7: Bone growth plate order.
+From the epiphysis towards the diaphysis, the zones of a
+growth plate occur in a fixed order: the resting zone, the
+proliferative zone, the hypertrophic zone, the calcification
+zone, and the ossification zone. New bone is laid down at
+the ossification end, which is how the bone lengthens. -/
+inductive GrowthZone where
+  | resting | proliferative | hypertrophic | calcification | ossification
+  deriving DecidableEq, Repr
+
+def growthPlate : List GrowthZone :=
+  [.resting, .proliferative, .hypertrophic, .calcification, .ossification]
+
+def growthZonePos : GrowthZone → Nat
+  | .resting => 0
+  | .proliferative => 1
+  | .hypertrophic => 2
+  | .calcification => 3
+  | .ossification => 4
+
+def nextGrowthZone : GrowthZone → GrowthZone
+  | .resting => .proliferative
+  | .proliferative => .hypertrophic
+  | .hypertrophic => .calcification
+  | .calcification => .ossification
+  | .ossification => .ossification
+
+theorem growth_plate_length : growthPlate.length = 5 := rfl
+theorem growth_plate_starts_at_resting :
+    growthPlate.head? = some .resting := rfl
+theorem proliferative_before_hypertrophic :
+    growthZonePos .proliferative
+      < growthZonePos .hypertrophic := by decide
+theorem hypertrophic_before_calcification :
+    growthZonePos .hypertrophic
+      < growthZonePos .calcification := by decide
+theorem ossification_is_last :
+    growthZonePos .resting < growthZonePos .ossification ∧
+    growthZonePos .proliferative < growthZonePos .ossification ∧
+    growthZonePos .hypertrophic < growthZonePos .ossification ∧
+    growthZonePos .calcification
+      < growthZonePos .ossification := by decide
+theorem calcification_leads_to_ossification :
+    nextGrowthZone .calcification = .ossification := rfl
+
+/-- Problem 8: Blood glucose feedback loop.
+Blood glucose is held near a normal level by negative
+feedback. When glucose is high, the pancreas releases
+insulin and glucose falls back towards normal. When glucose
+is low, the pancreas releases glucagon and glucose rises
+back towards normal. At the normal level neither hormone
+is released for correction, so the corrected state is
+normal in every case. -/
+inductive GlucoseState where
+  | low | normal | high
+  deriving DecidableEq, Repr
+
+inductive GlucoseHormone where
+  | insulin | glucagon | noHormone
+  deriving DecidableEq, Repr
+
+def hormoneFor : GlucoseState → GlucoseHormone
+  | .high => .insulin
+  | .low => .glucagon
+  | .normal => .noHormone
+
+def correctedState : GlucoseState → GlucoseState
+  | .high => .normal
+  | .low => .normal
+  | .normal => .normal
+
+def glucoseAfterInsulin (glucose : Int) : Int := glucose - 50
+def glucoseAfterGlucagon (glucose : Int) : Int := glucose + 50
+
+theorem high_triggers_insulin :
+    hormoneFor .high = .insulin := rfl
+theorem low_triggers_glucagon :
+    hormoneFor .low = .glucagon := rfl
+theorem normal_triggers_no_hormone :
+    hormoneFor .normal = .noHormone := rfl
+theorem insulin_and_glucagon_differ :
+    hormoneFor .high ≠ hormoneFor .low := by decide
+theorem feedback_restores_high :
+    correctedState .high = .normal := rfl
+theorem feedback_restores_low :
+    correctedState .low = .normal := rfl
+theorem feedback_always_normal (s : GlucoseState) :
+    correctedState s = .normal := by cases s <;> rfl
+theorem insulin_lowers_glucose :
+    glucoseAfterInsulin 180 = 130 ∧ glucoseAfterInsulin 180 < 180 := by
+  decide
+theorem glucagon_raises_glucose :
+    glucoseAfterGlucagon 60 = 110 ∧ 60 < glucoseAfterGlucagon 60 := by
+  decide
+
 end Medicine.Core
