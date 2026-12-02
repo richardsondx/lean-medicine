@@ -307,4 +307,159 @@ theorem glucagon_raises_glucose :
     glucoseAfterGlucagon 60 = 110 ∧ 60 < glucoseAfterGlucagon 60 := by
   decide
 
+/-- Problem 9: Temperature control loop sign.
+Body temperature is held near 37 degrees by negative
+feedback with the opposite sign to the disturbance. When
+the body is cold, shivering produces heat and the change
+is positive. When the body is hot, sweating loses heat
+and the change is negative. At the normal temperature no
+correction is applied, so the corrected state is normal
+in every case. -/
+inductive TempState where
+  | cold | normal | hot
+  deriving DecidableEq, Repr
+
+inductive TempEffector where
+  | shivering | sweating | noEffector
+  deriving DecidableEq, Repr
+
+def effectorFor : TempState → TempEffector
+  | .cold => .shivering
+  | .hot => .sweating
+  | .normal => .noEffector
+
+def tempCorrection : TempState → Int
+  | .cold => 2
+  | .hot => -2
+  | .normal => 0
+
+def tempCorrectedState : TempState → TempState
+  | .cold => .normal
+  | .hot => .normal
+  | .normal => .normal
+
+theorem cold_triggers_shivering :
+    effectorFor .cold = .shivering := rfl
+theorem hot_triggers_sweating :
+    effectorFor .hot = .sweating := rfl
+theorem normal_triggers_no_effector :
+    effectorFor .normal = .noEffector := rfl
+theorem cold_correction_positive : 0 < tempCorrection .cold := by decide
+theorem hot_correction_negative : tempCorrection .hot < 0 := by decide
+theorem normal_correction_zero : tempCorrection .normal = 0 := rfl
+theorem temp_corrections_opposite_sign :
+    tempCorrection .cold = - tempCorrection .hot := rfl
+theorem temp_feedback_always_normal (s : TempState) :
+    tempCorrectedState s = .normal := by cases s <;> rfl
+
+/-- Problem 10: Blood pressure baroreflex.
+Baroreceptors detect a change in blood pressure and the
+response opposes it. High pressure slows the heart and
+dilates vessels, lowering pressure. Low pressure speeds
+the heart and constricts vessels, raising pressure. The
+corrected state is normal in every case. -/
+inductive PressureState where
+  | low | normal | high
+  deriving DecidableEq, Repr
+
+inductive PressureResponse where
+  | raisePressure | lowerPressure | noResponse
+  deriving DecidableEq, Repr
+
+def responseFor : PressureState → PressureResponse
+  | .low => .raisePressure
+  | .high => .lowerPressure
+  | .normal => .noResponse
+
+def pressureCorrection : PressureState → Int
+  | .low => 20
+  | .high => -20
+  | .normal => 0
+
+def pressureCorrectedState : PressureState → PressureState
+  | .low => .normal
+  | .high => .normal
+  | .normal => .normal
+
+theorem low_pressure_raises : responseFor .low = .raisePressure := rfl
+theorem high_pressure_lowers :
+    responseFor .high = .lowerPressure := rfl
+theorem normal_pressure_no_response :
+    responseFor .normal = .noResponse := rfl
+theorem low_correction_positive : 0 < pressureCorrection .low := by decide
+theorem high_correction_negative : pressureCorrection .high < 0 := by decide
+theorem pressure_corrections_opposite :
+    pressureCorrection .low = - pressureCorrection .high := rfl
+theorem baroreflex_always_normal (s : PressureState) :
+    pressureCorrectedState s = .normal := by cases s <;> rfl
+
+/-- Problem 11: Inflammation step order.
+After injury the acute inflammatory response proceeds in
+a fixed order: vasodilation, increased vascular
+permeability, leukocyte migration to the site,
+phagocytosis of debris and pathogens, and resolution.
+Each step comes before the next. -/
+inductive InflammationStep where
+  | vasodilation | permeability | leukocyteMigration
+  | phagocytosis | resolution
+  deriving DecidableEq, Repr
+
+def inflammationSteps : List InflammationStep :=
+  [.vasodilation, .permeability, .leukocyteMigration,
+   .phagocytosis, .resolution]
+
+def inflammationPos : InflammationStep → Nat
+  | .vasodilation => 0
+  | .permeability => 1
+  | .leukocyteMigration => 2
+  | .phagocytosis => 3
+  | .resolution => 4
+
+def nextInflammationStep : InflammationStep → InflammationStep
+  | .vasodilation => .permeability
+  | .permeability => .leukocyteMigration
+  | .leukocyteMigration => .phagocytosis
+  | .phagocytosis => .resolution
+  | .resolution => .resolution
+
+theorem inflammation_length : inflammationSteps.length = 5 := rfl
+theorem inflammation_starts_at_vasodilation :
+    inflammationSteps.head? = some .vasodilation := rfl
+theorem vasodilation_before_permeability :
+    inflammationPos .vasodilation
+      < inflammationPos .permeability := by decide
+theorem migration_before_phagocytosis :
+    inflammationPos .leukocyteMigration
+      < inflammationPos .phagocytosis := by decide
+theorem resolution_is_last_inflammation :
+    inflammationPos .vasodilation < inflammationPos .resolution ∧
+    inflammationPos .phagocytosis
+      < inflammationPos .resolution := by decide
+theorem phagocytosis_leads_to_resolution :
+    nextInflammationStep .phagocytosis = .resolution := rfl
+
+/-- Problem 12: Cancer growth doubling.
+An untreated tumour that doubles in each period grows by
+powers of two. Starting from one cell unit, after n
+doublings there are 2 to the power n units: 1 after no
+doubling, 2 after one, 8 after three, and 1024 after ten.
+Each doubling multiplies the count by two. -/
+def cellsAfterDoublings (initial : Nat) : Nat → Nat
+  | 0 => initial
+  | n + 1 => 2 * cellsAfterDoublings initial n
+
+theorem no_doubling_keeps_count :
+    cellsAfterDoublings 1 0 = 1 := rfl
+theorem one_doubling_doubles :
+    cellsAfterDoublings 1 1 = 2 := rfl
+theorem three_doublings_give_eight :
+    cellsAfterDoublings 1 3 = 8 := rfl
+theorem ten_doublings_give_1024 :
+    cellsAfterDoublings 1 10 = 1024 := rfl
+theorem doubling_multiplies_by_two (initial n : Nat) :
+    cellsAfterDoublings initial (n + 1)
+      = 2 * cellsAfterDoublings initial n := rfl
+theorem growth_positive_after_doublings :
+    0 < cellsAfterDoublings 1 5 := by decide
+
 end Medicine.Core
