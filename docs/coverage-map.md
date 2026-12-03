@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-medicine.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 17. Other Lean work covers 0. Neither covers (the gap) 33. Total 50.
+Counts: Science in Lean covers 21. Other Lean work covers 0. Neither covers (the gap) 29. Total 50.
 
 Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
 
@@ -37,10 +37,10 @@ Unverified note: Mathlib holds general probability and statistics. No Lean libra
 |---|---|---|---|
 | 15 | Pathogen growth in a host | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave4, pathogensAfterGenerations, pathogensAfterClearance, no_generation_keeps_count, one_generation_doubles, four_generations_give_sixteen, pathogen_doubling_multiplies_by_two, pathogen_growth_positive, clearance_reduces_pathogens |
 | 16 | Fever response curve | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave4, feverNormalTemp, feverSetPoint, feverTempAt, fever_starts_normal, fever_rises_at_one_hour, fever_peaks_at_set_point, fever_peak_above_normal, fever_falls_by_four_hours, fever_returns_to_normal, fever_set_point_raised |
-| 17 | Vaccine memory protection | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 18 | Antibiotic choice by sensitivity test | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 19 | Sepsis warning score | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 20 | Herd protection threshold | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 17 | Vaccine memory protection | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave5, Exposure, antibodyFor, responseDaysFor, memory_antibody_value, primary_antibody_value, memory_antibody_higher, memory_antibody_ten_times, memory_response_faster, memory_protects_faster_and_stronger |
+| 18 | Antibiotic choice by sensitivity test | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave5, Antibiotic, Sensitivity, sensitivityOf, isEffective, chosenAntibiotic, chosen_is_sensitive, penicillin_is_resistant, fluoroquinolone_is_resistant, chosen_antibiotic_effective, resistant_drugs_not_effective, chosen_differs_from_resistant |
+| 19 | Sepsis warning score | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave5, sepsisScore, sepsisThreshold, sepsisAlert, exampleSepsisScore, example_sepsis_score_value, example_sepsis_triggers_alert, low_score_no_alert, threshold_score_alerts, below_threshold_no_alert, example_score_above_threshold |
+| 20 | Herd protection threshold | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave5, basicReproductionNumber, herdThresholdPercent, effectiveRScaled, immuneNeeded, herd_threshold_value, at_threshold_effective_r_is_one, above_threshold_spread_dies, below_threshold_spread_grows, immune_needed_in_1000, no_coverage_full_spread |
 | 21 | Resistance from an incomplete course | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 
 ## Drugs and dose (8)

@@ -596,4 +596,130 @@ theorem fever_returns_to_normal : feverTempAt 5 = feverNormalTemp := rfl
 theorem fever_set_point_raised : feverNormalTemp < feverSetPoint := by
   decide
 
+/-- Problem 17: Vaccine memory protection.
+A first exposure to a vaccine antigen gives a slow, low
+primary response. Memory cells left by vaccination give a
+fast, high secondary response on the next exposure: the
+antibody level is ten times higher and the response takes
+3 days instead of 14 days. -/
+inductive Exposure where
+  | first | second
+  deriving DecidableEq, Repr
+
+def antibodyFor : Exposure → Nat
+  | .first => 20
+  | .second => 200
+
+def responseDaysFor : Exposure → Nat
+  | .first => 14
+  | .second => 3
+
+theorem memory_antibody_value : antibodyFor .second = 200 := rfl
+theorem primary_antibody_value : antibodyFor .first = 20 := rfl
+theorem memory_antibody_higher :
+    antibodyFor .first < antibodyFor .second := by decide
+theorem memory_antibody_ten_times :
+    antibodyFor .second = 10 * antibodyFor .first := rfl
+theorem memory_response_faster :
+    responseDaysFor .second < responseDaysFor .first := by decide
+theorem memory_protects_faster_and_stronger :
+    antibodyFor .first < antibodyFor .second ∧
+    responseDaysFor .second < responseDaysFor .first := by decide
+
+/-- Problem 18: Antibiotic choice by sensitivity test.
+A sensitivity test reports each candidate antibiotic as
+sensitive or resistant for the isolate from the patient.
+The chosen antibiotic is the one reported sensitive:
+in this test penicillin and fluoroquinolone are resistant
+and the macrolide is sensitive, so the macrolide is chosen
+and the resistant drugs are not effective. -/
+inductive Antibiotic where
+  | penicillin | macrolide | fluoroquinolone
+  deriving DecidableEq, Repr
+
+inductive Sensitivity where
+  | sensitive | resistant
+  deriving DecidableEq, Repr
+
+def sensitivityOf : Antibiotic → Sensitivity
+  | .penicillin => .resistant
+  | .macrolide => .sensitive
+  | .fluoroquinolone => .resistant
+
+def isEffective (drug : Antibiotic) : Bool :=
+  sensitivityOf drug == .sensitive
+
+def chosenAntibiotic : Antibiotic := .macrolide
+
+theorem chosen_is_sensitive :
+    sensitivityOf chosenAntibiotic = .sensitive := rfl
+theorem penicillin_is_resistant :
+    sensitivityOf .penicillin = .resistant := rfl
+theorem fluoroquinolone_is_resistant :
+    sensitivityOf .fluoroquinolone = .resistant := rfl
+theorem chosen_antibiotic_effective :
+    isEffective chosenAntibiotic = true := rfl
+theorem resistant_drugs_not_effective :
+    isEffective .penicillin = false ∧
+    isEffective .fluoroquinolone = false := by decide
+theorem chosen_differs_from_resistant :
+    chosenAntibiotic ≠ .penicillin ∧
+    chosenAntibiotic ≠ .fluoroquinolone := by decide
+
+/-- Problem 19: Sepsis warning score.
+An early warning score adds points for each abnormal vital
+sign. A total at or above the threshold of 5 triggers a
+sepsis alert. The example patient scores 2 for breathing
+rate, 2 for oxygen, 1 for temperature, 2 for pulse, and 0
+for consciousness, a total of 7, so the alert fires. A
+patient scoring 1 in total stays below the threshold. -/
+def sepsisScore (breathing oxygen temperature pulse consciousness : Nat) :
+    Nat :=
+  breathing + oxygen + temperature + pulse + consciousness
+
+def sepsisThreshold : Nat := 5
+
+def sepsisAlert (score : Nat) : Bool := sepsisThreshold ≤ score
+
+def exampleSepsisScore : Nat := sepsisScore 2 2 1 2 0
+
+theorem example_sepsis_score_value : exampleSepsisScore = 7 := rfl
+theorem example_sepsis_triggers_alert :
+    sepsisAlert exampleSepsisScore = true := rfl
+theorem low_score_no_alert : sepsisAlert 1 = false := rfl
+theorem threshold_score_alerts :
+    sepsisAlert sepsisThreshold = true := rfl
+theorem below_threshold_no_alert :
+    sepsisAlert (sepsisThreshold - 1) = false := rfl
+theorem example_score_above_threshold :
+    sepsisThreshold < exampleSepsisScore := by decide
+
+/-- Problem 20: Herd protection threshold.
+When enough of a population is immune, each case infects
+fewer than one other person on average and spread dies
+out. For a disease with basic reproduction number 4, the
+threshold share immune is 75 percent: the scaled effective
+reproduction number, 4 times the share not immune times
+100, is 100 at the threshold, above 100 below it, and
+below 100 above it. Of 1000 people, 750 must be immune. -/
+def basicReproductionNumber : Nat := 4
+def herdThresholdPercent : Nat := 75
+
+def effectiveRScaled (coveragePercent : Nat) : Nat :=
+  basicReproductionNumber * (100 - coveragePercent)
+
+def immuneNeeded (population : Nat) : Nat :=
+  population * herdThresholdPercent / 100
+
+theorem herd_threshold_value : herdThresholdPercent = 75 := rfl
+theorem at_threshold_effective_r_is_one :
+    effectiveRScaled herdThresholdPercent = 100 := rfl
+theorem above_threshold_spread_dies :
+    effectiveRScaled 90 = 40 ∧ effectiveRScaled 90 < 100 := by decide
+theorem below_threshold_spread_grows :
+    effectiveRScaled 50 = 200 ∧ 100 < effectiveRScaled 50 := by decide
+theorem immune_needed_in_1000 : immuneNeeded 1000 = 750 := rfl
+theorem no_coverage_full_spread :
+    effectiveRScaled 0 = 400 := rfl
+
 end Medicine.Core
