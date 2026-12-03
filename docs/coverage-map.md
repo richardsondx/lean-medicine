@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-medicine.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 25. Other Lean work covers 0. Neither covers (the gap) 25. Total 50.
+Counts: Science in Lean covers 29. Other Lean work covers 0. Neither covers (the gap) 21. Total 50.
 
 Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
 
@@ -50,10 +50,10 @@ Unverified note: Mathlib holds general probability and statistics. No Lean libra
 | 22 | Dose response curve form | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave6, doseResponsePercent, ec50DoseMg, saturatingDoseMg, zero_dose_zero_response, ec50_gives_half_response, saturating_dose_full_response, above_saturating_stays_full, response_capped_at_100, dose_response_monotone, response_rises_before_saturation |
 | 23 | Drug half-life and clearance | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave6, drugAfterHalfLives, amountCleared, no_half_life_keeps_amount, one_half_life_halves, two_half_lives_quarter, three_half_lives_eighth, four_half_lives_give_50, half_life_step_halves, cleared_after_three_periods, cleared_after_four_periods, nothing_cleared_at_start, amount_falls_each_period |
 | 24 | Therapeutic window width | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave6, minEffectiveLevel, maxSafeLevel, therapeuticWidth, inTherapeuticWindow, therapeutic_width_value, therapeutic_width_positive, window_bounds_add_up, level_30_in_window, level_5_below_window, level_60_above_window, window_endpoints_inside, window_is_proper_interval |
-| 25 | First pass metabolism share | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 26 | Drug interaction adds risk | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 27 | Weight based dose scaling | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 28 | Loading dose from distribution volume | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 25 | First pass metabolism share | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave7, oralDoseMg, firstPassMg, afterFirstPass, systemicMg, firstPassPercent, systemicPercent, first_pass_removed_value, systemic_amount_value, first_pass_shares_add_up, first_pass_percent_value, systemic_percent_value, percents_add_to_100, systemic_less_than_oral, no_first_pass_keeps_dose, full_first_pass_leaves_none |
+| 26 | Drug interaction adds risk | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave7, riskDrugA, riskDrugB, interactionExtra, combinedRisk, combinedRiskScore, summedRiskScore, combined_risk_value, summed_risk_value, interaction_adds_risk, combined_risk_above_each_drug, combined_risk_is_sum, no_interaction_no_extra, interaction_extra_positive |
+| 27 | Weight based dose scaling | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave7, dosePerKgMg, weightBasedDose, child_dose_value, adult_dose_value, zero_weight_zero_dose, doubling_weight_doubles_dose, heavier_gets_at_least_as_much, dose_scales_with_weight |
+| 28 | Loading dose from distribution volume | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave7, distributionVolumeL, targetConcentrationMgPerL, loadingDose, exampleLoadingDoseMg, loading_dose_value, loading_dose_is_volume_times_target, doubling_volume_doubles_loading_dose, zero_volume_zero_loading_dose, zero_target_zero_loading_dose, larger_volume_at_least_as_much |
 | 29 | Clearance from kidney function | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 
 ## Measurement and diagnosis (7)

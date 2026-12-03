@@ -10,6 +10,10 @@ This file uses Lean core only. Every proof in this file is complete.
 22. Dose response curve form
 23. Drug half-life and clearance
 24. Therapeutic window width
+25. First pass metabolism share
+26. Drug interaction adds risk
+27. Weight based dose scaling
+28. Loading dose from distribution volume
 -/
 
 namespace Medicine.Core
@@ -868,5 +872,137 @@ theorem window_endpoints_inside :
     inTherapeuticWindow maxSafeLevel = true := by decide
 theorem window_is_proper_interval :
     minEffectiveLevel < maxSafeLevel := by decide
+
+/-- Problem 25: First pass metabolism share.
+A drug taken by mouth passes through the liver before it
+reaches the rest of the body, and the liver removes part
+of it on that first pass. Of a 100 milligram oral dose,
+30 milligrams are removed on the first pass, so only
+70 milligrams reach the systemic circulation. The removed
+share and the reaching share add back up to the full dose,
+and the reaching amount is smaller than the dose taken. -/
+def oralDoseMg : Nat := 100
+def firstPassMg : Nat := 30
+
+def afterFirstPass (doseMg removedMg : Nat) : Nat :=
+  doseMg - removedMg
+
+def systemicMg : Nat := afterFirstPass oralDoseMg firstPassMg
+
+def firstPassPercent : Nat := firstPassMg * 100 / oralDoseMg
+def systemicPercent : Nat := systemicMg * 100 / oralDoseMg
+
+theorem first_pass_removed_value : firstPassMg = 30 := rfl
+theorem systemic_amount_value : systemicMg = 70 := rfl
+theorem first_pass_shares_add_up :
+    firstPassMg + systemicMg = oralDoseMg := rfl
+theorem first_pass_percent_value : firstPassPercent = 30 := rfl
+theorem systemic_percent_value : systemicPercent = 70 := rfl
+theorem percents_add_to_100 :
+    firstPassPercent + systemicPercent = 100 := rfl
+theorem systemic_less_than_oral : systemicMg < oralDoseMg := by decide
+theorem no_first_pass_keeps_dose :
+    afterFirstPass oralDoseMg 0 = oralDoseMg := rfl
+theorem full_first_pass_leaves_none :
+    afterFirstPass oralDoseMg oralDoseMg = 0 := rfl
+
+/-- Problem 26: Drug interaction adds risk.
+Two drugs taken together can carry more risk than either
+drug alone, because the interaction itself adds risk on
+top of the two single drug risks. In this scored example
+the first drug alone scores 3, the second alone scores 2,
+and the interaction adds 4, so the combined score is 9.
+The combined score is higher than each single drug score
+and higher than the plain sum of the two scores. -/
+def riskDrugA : Nat := 3
+def riskDrugB : Nat := 2
+def interactionExtra : Nat := 4
+
+def combinedRisk (riskA riskB extra : Nat) : Nat :=
+  riskA + riskB + extra
+
+def combinedRiskScore : Nat :=
+  combinedRisk riskDrugA riskDrugB interactionExtra
+
+def summedRiskScore : Nat := combinedRisk riskDrugA riskDrugB 0
+
+theorem combined_risk_value : combinedRiskScore = 9 := rfl
+theorem summed_risk_value : summedRiskScore = 5 := rfl
+theorem interaction_adds_risk :
+    summedRiskScore < combinedRiskScore := by decide
+theorem combined_risk_above_each_drug :
+    riskDrugA < combinedRiskScore ∧
+    riskDrugB < combinedRiskScore := by decide
+theorem combined_risk_is_sum :
+    combinedRiskScore
+      = riskDrugA + riskDrugB + interactionExtra := rfl
+theorem no_interaction_no_extra (riskA riskB : Nat) :
+    combinedRisk riskA riskB 0 = riskA + riskB := rfl
+theorem interaction_extra_positive : 0 < interactionExtra := by decide
+
+/-- Problem 27: Weight based dose scaling.
+Many doses are set per kilogram of body weight, so the
+total dose scales in direct proportion to the weight. At
+15 milligrams per kilogram, a child of 20 kilograms gets
+300 milligrams and a patient of 60 kilograms gets
+900 milligrams. Doubling the weight doubles the dose, a
+zero weight gives a zero dose, and a heavier patient gets
+a dose at least as large as a lighter one. -/
+def dosePerKgMg : Nat := 15
+
+def weightBasedDose (perKgMg weightKg : Nat) : Nat :=
+  perKgMg * weightKg
+
+theorem child_dose_value :
+    weightBasedDose dosePerKgMg 20 = 300 := rfl
+theorem adult_dose_value :
+    weightBasedDose dosePerKgMg 60 = 900 := rfl
+theorem zero_weight_zero_dose (perKgMg : Nat) :
+    weightBasedDose perKgMg 0 = 0 := rfl
+theorem doubling_weight_doubles_dose :
+    weightBasedDose dosePerKgMg 40
+      = 2 * weightBasedDose dosePerKgMg 20 := rfl
+theorem heavier_gets_at_least_as_much
+    (perKgMg : Nat) {a b : Nat} (h : a ≤ b) :
+    weightBasedDose perKgMg a ≤ weightBasedDose perKgMg b :=
+  Nat.mul_le_mul_left perKgMg h
+theorem dose_scales_with_weight :
+    weightBasedDose dosePerKgMg 20 < weightBasedDose dosePerKgMg 60 := by
+  decide
+
+/-- Problem 28: Loading dose from distribution volume.
+A loading dose fills the volume of distribution to a
+target concentration at once. The loading dose is the
+volume of distribution times the target concentration:
+a volume of 50 litres and a target of 20 milligrams per
+litre give a loading dose of 1000 milligrams. Doubling
+the volume doubles the loading dose, and a zero volume
+or a zero target gives a zero loading dose. -/
+def distributionVolumeL : Nat := 50
+def targetConcentrationMgPerL : Nat := 20
+
+def loadingDose (volumeL targetMgPerL : Nat) : Nat :=
+  volumeL * targetMgPerL
+
+def exampleLoadingDoseMg : Nat :=
+  loadingDose distributionVolumeL targetConcentrationMgPerL
+
+theorem loading_dose_value : exampleLoadingDoseMg = 1000 := rfl
+theorem loading_dose_is_volume_times_target :
+    exampleLoadingDoseMg
+      = distributionVolumeL * targetConcentrationMgPerL := rfl
+theorem doubling_volume_doubles_loading_dose :
+    loadingDose (2 * distributionVolumeL) targetConcentrationMgPerL
+      = 2 * exampleLoadingDoseMg := rfl
+theorem zero_volume_zero_loading_dose (targetMgPerL : Nat) :
+    loadingDose 0 targetMgPerL = 0 := Nat.zero_mul targetMgPerL
+theorem zero_target_zero_loading_dose (volumeL : Nat) :
+    loadingDose volumeL 0 = 0 := by
+  unfold loadingDose
+  omega
+theorem larger_volume_at_least_as_much
+    (targetMgPerL : Nat) {a b : Nat} (h : a ≤ b) :
+    loadingDose a targetMgPerL ≤ loadingDose b targetMgPerL :=
+  Nat.mul_le_mul_right targetMgPerL h
 
 end Medicine.Core
