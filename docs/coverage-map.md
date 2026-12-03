@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-medicine.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 41. Other Lean work covers 0. Neither covers (the gap) 9. Total 50.
+Counts: Science in Lean covers 45. Other Lean work covers 0. Neither covers (the gap) 5. Total 50.
 
 Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
 
@@ -77,15 +77,15 @@ Unverified note: Mathlib holds general probability and statistics. No Lean libra
 | 39 | Sample size for an effect | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03, sampleSizeForEffect, sample_size_at_10, sample_size_at_5, sample_size_at_20, halving_effect_quadruples_sample, doubling_effect_quarters_sample, smaller_effect_needs_larger_sample, sample_size_positive_at_10 |
 | 40 | Confidence interval width rule | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03, ciSampleForRoot, confidenceIntervalWidth, ci_sample_for_root_5, ci_sample_for_root_10, ci_sample_for_root_20, ci_width_for_sample_25, ci_width_for_sample_100, ci_width_for_sample_400, quadrupling_sample_halves_width, larger_sample_narrower_interval, ci_width_positive_for_sample_100 |
 | 41 | Limits of the p value | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03, significanceThresholdPermille, isSignificant, smallEffectStudyP, largeEffectStudyP, smallEffectSize, largeEffectSize, p_40_is_significant, p_at_threshold_not_significant, p_200_not_significant, significant_iff_below_threshold, same_p_different_effect, significant_monotone |
-| 42 | Survival curve step form | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 43 | Number needed to treat | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 42 | Survival curve step form | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03-wave3, survivalPercentAfterEvents, deathsPercentAfterEvents, survivalStepValues, survival_starts_at_100, survival_step_values, survival_after_one_event, survival_after_two_events, survival_flat_after_third_event, survival_never_above_100, survival_never_rises, deaths_after_two_events, survival_and_deaths_add_to_100 |
+| 43 | Number needed to treat | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03-wave3, controlEventPercent, treatmentEventPercent, absoluteRiskReductionPercent, numberNeededToTreat, exampleRiskReduction, exampleNumberNeededToTreat, risk_reduction_value, number_needed_to_treat_value, nnt_times_reduction_is_100, treatment_lowers_event_rate, larger_reduction_smaller_nnt, no_reduction_no_events_prevented, reduction_at_most_control |
 
 ## Populations and prevention (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 44 | Incidence and prevalence counts | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 45 | Screening lead time bias | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 44 | Incidence and prevalence counts | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03-wave3, incidencePerMille, prevalenceCount, examplePrevalenceCount, incidence_example_value, incidence_zero_new_cases, incidence_at_most_1000_per_mille, prevalence_example_value, prevalence_counts_add_back, prevalence_with_no_changes, new_cases_add_to_prevalence, prevalence_positive_example |
+| 45 | Screening lead time bias | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03-wave3, screenDiagnosisAge, clinicalDiagnosisAge, screenedDeathAge, unscreenedDeathAge, leadTimeYears, apparentSurvivalYears, exampleLeadTime, lead_time_value, survival_after_clinical_diagnosis, survival_after_screen_diagnosis, screening_gap_is_lead_time, death_age_unchanged_by_screening, lead_time_positive_example, no_lead_time_when_same_age, lead_time_explains_gap_in_general |
 | 46 | Risk ratio from a two-by-two table | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 47 | Vaccine coverage threshold | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 48 | Nutrition deficiency signs | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |

@@ -26,6 +26,10 @@ This file uses Lean core only. Every proof in this file is complete.
 39. Sample size for an effect
 40. Confidence interval width rule
 41. Limits of the p value
+42. Survival curve step form
+43. Number needed to treat
+44. Incidence and prevalence counts
+45. Screening lead time bias
 -/
 
 namespace Medicine.Core
@@ -1571,6 +1575,200 @@ theorem significant_monotone {a b : Nat} (h : a ≤ b)
     (hb : isSignificant b = true) : isSignificant a = true := by
   unfold isSignificant significanceThresholdPermille at *
   simp at *
+  omega
+
+/-- Problem 42: Survival curve step form.
+A survival curve starts at 100 percent and falls in
+steps. It stays flat between events and drops at each
+event, and it never rises. In this scaled form each of
+the first three events removes 20 percent and later
+events remove nothing more, so the curve reads 100,
+then 80, then 60, then 40, and then stays at 40. The
+share who have died is 100 minus the share surviving,
+so the two shares add back up to 100 at every step. -/
+def survivalPercentAfterEvents (events : Nat) : Nat :=
+  100 - min 60 (events * 20)
+
+def deathsPercentAfterEvents (events : Nat) : Nat :=
+  100 - survivalPercentAfterEvents events
+
+def survivalStepValues : List Nat :=
+  [survivalPercentAfterEvents 0, survivalPercentAfterEvents 1,
+   survivalPercentAfterEvents 2, survivalPercentAfterEvents 3,
+   survivalPercentAfterEvents 4]
+
+theorem survival_starts_at_100 :
+    survivalPercentAfterEvents 0 = 100 := rfl
+theorem survival_step_values :
+    survivalStepValues = [100, 80, 60, 40, 40] := rfl
+theorem survival_after_one_event :
+    survivalPercentAfterEvents 1 = 80 := rfl
+theorem survival_after_two_events :
+    survivalPercentAfterEvents 2 = 60 := rfl
+theorem survival_flat_after_third_event :
+    survivalPercentAfterEvents 3 = 40 ∧
+    survivalPercentAfterEvents 10 = 40 := by decide
+theorem survival_never_above_100 (events : Nat) :
+    survivalPercentAfterEvents events ≤ 100 :=
+  Nat.sub_le _ _
+theorem survival_never_rises {a b : Nat} (h : a ≤ b) :
+    survivalPercentAfterEvents b
+      ≤ survivalPercentAfterEvents a := by
+  unfold survivalPercentAfterEvents
+  omega
+theorem deaths_after_two_events :
+    deathsPercentAfterEvents 2 = 40 := rfl
+theorem survival_and_deaths_add_to_100 (events : Nat) :
+    survivalPercentAfterEvents events
+      + deathsPercentAfterEvents events = 100 := by
+  unfold deathsPercentAfterEvents
+  have h := survival_never_above_100 events
+  omega
+
+/-- Problem 43: Number needed to treat.
+The number needed to treat is set by the absolute risk
+reduction: how many fewer people, out of 100, have the
+event on treatment than on control. Here the event rate
+is 20 percent on control and 10 percent on treatment,
+so the reduction is 10 percent and the number needed
+to treat is 100 divided by 10, which is 10: treat 10
+people to prevent one event. A larger reduction needs
+fewer people treated, and no reduction means the
+treatment prevents no events in this count. -/
+def controlEventPercent : Nat := 20
+def treatmentEventPercent : Nat := 10
+
+def absoluteRiskReductionPercent
+    (controlPercent treatmentPercent : Nat) : Nat :=
+  controlPercent - treatmentPercent
+
+def numberNeededToTreat (reductionPercent : Nat) : Nat :=
+  100 / reductionPercent
+
+def exampleRiskReduction : Nat :=
+  absoluteRiskReductionPercent controlEventPercent
+    treatmentEventPercent
+
+def exampleNumberNeededToTreat : Nat :=
+  numberNeededToTreat exampleRiskReduction
+
+theorem risk_reduction_value : exampleRiskReduction = 10 := rfl
+theorem number_needed_to_treat_value :
+    exampleNumberNeededToTreat = 10 := rfl
+theorem nnt_times_reduction_is_100 :
+    exampleNumberNeededToTreat * exampleRiskReduction = 100 := rfl
+theorem treatment_lowers_event_rate :
+    treatmentEventPercent < controlEventPercent := by decide
+theorem larger_reduction_smaller_nnt :
+    numberNeededToTreat 20 < numberNeededToTreat 10 ∧
+    numberNeededToTreat 10 < numberNeededToTreat 5 := by decide
+theorem no_reduction_no_events_prevented :
+    absoluteRiskReductionPercent 10 10 = 0 := rfl
+theorem reduction_at_most_control
+    (controlPercent treatmentPercent : Nat) :
+    absoluteRiskReductionPercent controlPercent treatmentPercent
+      ≤ controlPercent :=
+  Nat.sub_le _ _
+
+/-- Problem 44: Incidence and prevalence counts.
+Incidence counts new cases in a period. Prevalence
+counts everyone who has the condition at a point: the
+cases already there, plus the new cases, minus those
+who recovered and those who died. A group with 100
+existing cases, 20 new cases, 10 recoveries, and 5
+deaths has a prevalence count of 105. The incidence
+rate here is stated per thousand people: 20 new cases
+in a population of 1000 give a rate of 20 per thousand,
+and the rate is never above 1000 per thousand. -/
+def incidencePerMille (newCases population : Nat) : Nat :=
+  newCases * 1000 / population
+
+def prevalenceCount
+    (existing newCases recovered died : Nat) : Nat :=
+  existing + newCases - recovered - died
+
+def examplePrevalenceCount : Nat := prevalenceCount 100 20 10 5
+
+theorem incidence_example_value :
+    incidencePerMille 20 1000 = 20 := rfl
+theorem incidence_zero_new_cases (population : Nat) :
+    incidencePerMille 0 population = 0 := by
+  simp [incidencePerMille]
+theorem incidence_at_most_1000_per_mille
+    {newCases population : Nat} (h : newCases ≤ population) :
+    incidencePerMille newCases population ≤ 1000 := by
+  unfold incidencePerMille
+  apply Nat.div_le_of_le_mul
+  omega
+theorem prevalence_example_value :
+    examplePrevalenceCount = 105 := rfl
+theorem prevalence_counts_add_back
+    {existing newCases recovered died : Nat}
+    (h : recovered + died ≤ existing + newCases) :
+    prevalenceCount existing newCases recovered died
+        + recovered + died
+      = existing + newCases := by
+  unfold prevalenceCount
+  omega
+theorem prevalence_with_no_changes :
+    prevalenceCount 100 0 0 0 = 100 := rfl
+theorem new_cases_add_to_prevalence (existing newCases : Nat) :
+    prevalenceCount existing newCases 0 0
+      = existing + newCases := by
+  unfold prevalenceCount
+  omega
+theorem prevalence_positive_example :
+    0 < examplePrevalenceCount := by decide
+
+/-- Problem 45: Screening lead time bias.
+Screening finds a disease earlier, so survival counted
+from diagnosis looks longer even when screening does
+not change when the person dies. Here screening gives
+a diagnosis at age 57 and usual care gives a diagnosis
+at age 60, a lead time of 3 years, and the person dies
+at age 65 in both cases. Survival from diagnosis reads
+8 years with screening and 5 years without it, and the
+whole gap of 3 years is the lead time: the death age is
+the same, so the extra years are earlier detection,
+not longer life. -/
+def screenDiagnosisAge : Nat := 57
+def clinicalDiagnosisAge : Nat := 60
+def screenedDeathAge : Nat := 65
+def unscreenedDeathAge : Nat := 65
+
+def leadTimeYears (clinicalAge screenAge : Nat) : Nat :=
+  clinicalAge - screenAge
+
+def apparentSurvivalYears (deathAge diagnosisAge : Nat) : Nat :=
+  deathAge - diagnosisAge
+
+def exampleLeadTime : Nat :=
+  leadTimeYears clinicalDiagnosisAge screenDiagnosisAge
+
+theorem lead_time_value : exampleLeadTime = 3 := rfl
+theorem survival_after_clinical_diagnosis :
+    apparentSurvivalYears unscreenedDeathAge
+      clinicalDiagnosisAge = 5 := rfl
+theorem survival_after_screen_diagnosis :
+    apparentSurvivalYears screenedDeathAge
+      screenDiagnosisAge = 8 := rfl
+theorem screening_gap_is_lead_time :
+    apparentSurvivalYears screenedDeathAge screenDiagnosisAge
+      = apparentSurvivalYears unscreenedDeathAge
+          clinicalDiagnosisAge + exampleLeadTime := rfl
+theorem death_age_unchanged_by_screening :
+    screenedDeathAge = unscreenedDeathAge := rfl
+theorem lead_time_positive_example :
+    0 < exampleLeadTime := by decide
+theorem no_lead_time_when_same_age (age : Nat) :
+    leadTimeYears age age = 0 := Nat.sub_self age
+theorem lead_time_explains_gap_in_general
+    {screenAge clinicalAge deathAge : Nat}
+    (h1 : screenAge ≤ clinicalAge) (h2 : clinicalAge ≤ deathAge) :
+    apparentSurvivalYears deathAge screenAge
+      = apparentSurvivalYears deathAge clinicalAge
+        + leadTimeYears clinicalAge screenAge := by
+  unfold apparentSurvivalYears leadTimeYears
   omega
 
 end Medicine.Core
