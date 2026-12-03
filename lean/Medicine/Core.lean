@@ -22,6 +22,10 @@ This file uses Lean core only. Every proof in this file is complete.
 35. Blood pressure category order
 36. Imaging contrast timing
 37. Random allocation balance
+38. Blinding removes a bias path
+39. Sample size for an effect
+40. Confidence interval width rule
+41. Limits of the p value
 -/
 
 namespace Medicine.Core
@@ -1415,5 +1419,158 @@ theorem larger_trial_keeps_balance :
     treatmentAllocated 200 = 100 ∧
     controlAllocated 200 = 100 ∧
     allocationImbalance 200 = 0 := by decide
+
+/-- Problem 38: Blinding removes a bias path.
+Three parties in a trial can each open a path for bias
+if they know the allocation: the participants, the care
+providers, and the outcome assessors. An unblinded trial
+leaves all 3 paths open. Single blinding blinds the
+participants and leaves 2 paths open. Double blinding
+also blinds the care providers and leaves 1 path open.
+Triple blinding also blinds the assessors and leaves no
+bias path open. Each added level of blinding removes a
+bias path, and only triple blinding removes them all. -/
+inductive BlindingLevel where
+  | unblinded | singleBlind | doubleBlind | tripleBlind
+  deriving DecidableEq, Repr
+
+def blindingLevelPos : BlindingLevel → Nat
+  | .unblinded => 0
+  | .singleBlind => 1
+  | .doubleBlind => 2
+  | .tripleBlind => 3
+
+def openBiasPaths : BlindingLevel → Nat
+  | .unblinded => 3
+  | .singleBlind => 2
+  | .doubleBlind => 1
+  | .tripleBlind => 0
+
+def blockedBiasPaths (level : BlindingLevel) : Nat :=
+  3 - openBiasPaths level
+
+theorem unblinded_open_bias_paths :
+    openBiasPaths .unblinded = 3 := rfl
+theorem single_blind_open_bias_paths :
+    openBiasPaths .singleBlind = 2 := rfl
+theorem double_blind_open_bias_paths :
+    openBiasPaths .doubleBlind = 1 := rfl
+theorem triple_blind_removes_all_bias_paths :
+    openBiasPaths .tripleBlind = 0 := rfl
+theorem double_blind_removes_bias_paths :
+    openBiasPaths .doubleBlind < openBiasPaths .unblinded := by decide
+theorem each_blinding_level_removes_a_path :
+    openBiasPaths .tripleBlind < openBiasPaths .doubleBlind ∧
+    openBiasPaths .doubleBlind < openBiasPaths .singleBlind ∧
+    openBiasPaths .singleBlind < openBiasPaths .unblinded := by decide
+theorem triple_blind_blocks_all_paths :
+    blockedBiasPaths .tripleBlind = 3 := rfl
+theorem unblinded_blocks_no_paths :
+    blockedBiasPaths .unblinded = 0 := rfl
+theorem no_open_bias_iff_triple_blind (level : BlindingLevel) :
+    openBiasPaths level = 0 ↔ level = .tripleBlind := by
+  cases level <;> decide
+
+/-- Problem 39: Sample size for an effect.
+The sample size a trial needs grows as the effect it
+looks for gets smaller. In this scaled rule the size is
+10000 divided by the square of the effect size in
+points: an effect of 10 points needs 100 participants,
+an effect of 20 points needs 25, and an effect of
+5 points needs 400. Halving the effect quadruples the
+sample size, and a smaller effect always needs a larger
+sample in these examples. -/
+def sampleSizeForEffect (effectPoints : Nat) : Nat :=
+  10000 / (effectPoints * effectPoints)
+
+theorem sample_size_at_10 : sampleSizeForEffect 10 = 100 := rfl
+theorem sample_size_at_5 : sampleSizeForEffect 5 = 400 := rfl
+theorem sample_size_at_20 : sampleSizeForEffect 20 = 25 := rfl
+theorem halving_effect_quadruples_sample :
+    sampleSizeForEffect 5 = 4 * sampleSizeForEffect 10 := rfl
+theorem doubling_effect_quarters_sample :
+    sampleSizeForEffect 10 = 4 * sampleSizeForEffect 20 := rfl
+theorem smaller_effect_needs_larger_sample :
+    sampleSizeForEffect 10 < sampleSizeForEffect 5 ∧
+    sampleSizeForEffect 20 < sampleSizeForEffect 10 := by decide
+theorem sample_size_positive_at_10 :
+    0 < sampleSizeForEffect 10 := by decide
+
+/-- Problem 40: Confidence interval width rule.
+A confidence interval gets narrower as the sample
+grows: the width falls in proportion to the square
+root of the sample size. Samples are stated here by
+that square root, the root, and the sample size is
+the root times itself. In this scaled rule the width
+is 200 divided by the root: a sample of 25, root 5,
+gives a width of 40 units, a sample of 100, root 10,
+gives a width of 20 units, and a sample of 400,
+root 20, gives a width of 10 units. Quadrupling the
+sample halves the width, and a larger sample gives a
+narrower interval. -/
+def ciSampleForRoot (root : Nat) : Nat := root * root
+
+def confidenceIntervalWidth (root : Nat) : Nat := 200 / root
+
+theorem ci_sample_for_root_5 : ciSampleForRoot 5 = 25 := rfl
+theorem ci_sample_for_root_10 : ciSampleForRoot 10 = 100 := rfl
+theorem ci_sample_for_root_20 : ciSampleForRoot 20 = 400 := rfl
+theorem ci_width_for_sample_25 : confidenceIntervalWidth 5 = 40 := rfl
+theorem ci_width_for_sample_100 : confidenceIntervalWidth 10 = 20 := rfl
+theorem ci_width_for_sample_400 : confidenceIntervalWidth 20 = 10 := rfl
+theorem quadrupling_sample_halves_width :
+    ciSampleForRoot 20 = 4 * ciSampleForRoot 10 ∧
+    confidenceIntervalWidth 20 * 2 = confidenceIntervalWidth 10 ∧
+    ciSampleForRoot 10 = 4 * ciSampleForRoot 5 ∧
+    confidenceIntervalWidth 10 * 2 = confidenceIntervalWidth 5 := by
+  decide
+theorem larger_sample_narrower_interval :
+    ciSampleForRoot 5 < ciSampleForRoot 10 ∧
+    ciSampleForRoot 10 < ciSampleForRoot 20 ∧
+    confidenceIntervalWidth 20 < confidenceIntervalWidth 10 ∧
+    confidenceIntervalWidth 10 < confidenceIntervalWidth 5 := by decide
+theorem ci_width_positive_for_sample_100 :
+    0 < confidenceIntervalWidth 10 := by decide
+
+/-- Problem 41: Limits of the p value.
+A p value, stated here in thousandths, is compared
+with the significance threshold of 50, which is 0.05:
+a p value below the threshold counts as significant
+and one at or above it does not. The p value says
+nothing about the size of the effect. Two studies can
+share the same p value of 40, which is significant,
+while one has a small effect of 2 points and the
+other has a large effect of 20 points, so the p value
+alone does not determine the effect size. A smaller
+p value still counts as significant whenever a larger
+one does. -/
+def significanceThresholdPermille : Nat := 50
+
+def isSignificant (pPermille : Nat) : Bool :=
+  pPermille < significanceThresholdPermille
+
+def smallEffectStudyP : Nat := 40
+def largeEffectStudyP : Nat := 40
+def smallEffectSize : Nat := 2
+def largeEffectSize : Nat := 20
+
+theorem p_40_is_significant : isSignificant 40 = true := rfl
+theorem p_at_threshold_not_significant :
+    isSignificant significanceThresholdPermille = false := rfl
+theorem p_200_not_significant : isSignificant 200 = false := rfl
+theorem significant_iff_below_threshold (pPermille : Nat) :
+    isSignificant pPermille = true
+      ↔ pPermille < significanceThresholdPermille := by
+  simp [isSignificant]
+theorem same_p_different_effect :
+    smallEffectStudyP = largeEffectStudyP ∧
+    smallEffectSize ≠ largeEffectSize ∧
+    isSignificant smallEffectStudyP = true ∧
+    isSignificant largeEffectStudyP = true := by decide
+theorem significant_monotone {a b : Nat} (h : a ≤ b)
+    (hb : isSignificant b = true) : isSignificant a = true := by
+  unfold isSignificant significanceThresholdPermille at *
+  simp at *
+  omega
 
 end Medicine.Core

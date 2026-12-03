@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-medicine.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 37. Other Lean work covers 0. Neither covers (the gap) 13. Total 50.
+Counts: Science in Lean covers 41. Other Lean work covers 0. Neither covers (the gap) 9. Total 50.
 
 Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
 
@@ -73,10 +73,10 @@ Unverified note: Mathlib holds general probability and statistics. No Lean libra
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
 | 37 | Random allocation balance | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave9, treatmentAllocated, controlAllocated, allocationImbalance, exampleTrialTotal, treatment_allocated_example, control_allocated_example, allocation_balanced_example, allocation_imbalance_zero_example, allocation_counts_add_up, even_total_splits_evenly, even_total_has_zero_imbalance, larger_trial_keeps_balance |
-| 38 | Blinding removes a bias path | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 39 | Sample size for an effect | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 40 | Confidence interval width rule | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 41 | Limits of the p value | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 38 | Blinding removes a bias path | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03, BlindingLevel, blindingLevelPos, openBiasPaths, blockedBiasPaths, unblinded_open_bias_paths, single_blind_open_bias_paths, double_blind_open_bias_paths, triple_blind_removes_all_bias_paths, double_blind_removes_bias_paths, each_blinding_level_removes_a_path, triple_blind_blocks_all_paths, unblinded_blocks_no_paths, no_open_bias_iff_triple_blind |
+| 39 | Sample size for an effect | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03, sampleSizeForEffect, sample_size_at_10, sample_size_at_5, sample_size_at_20, halving_effect_quadruples_sample, doubling_effect_quarters_sample, smaller_effect_needs_larger_sample, sample_size_positive_at_10 |
+| 40 | Confidence interval width rule | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03, ciSampleForRoot, confidenceIntervalWidth, ci_sample_for_root_5, ci_sample_for_root_10, ci_sample_for_root_20, ci_width_for_sample_25, ci_width_for_sample_100, ci_width_for_sample_400, quadrupling_sample_halves_width, larger_sample_narrower_interval, ci_width_positive_for_sample_100 |
+| 41 | Limits of the p value | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03, significanceThresholdPermille, isSignificant, smallEffectStudyP, largeEffectStudyP, smallEffectSize, largeEffectSize, p_40_is_significant, p_at_threshold_not_significant, p_200_not_significant, significant_iff_below_threshold, same_p_different_effect, significant_monotone |
 | 42 | Survival curve step form | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 43 | Number needed to treat | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 
