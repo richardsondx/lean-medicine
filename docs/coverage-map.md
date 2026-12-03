@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-medicine.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 21. Other Lean work covers 0. Neither covers (the gap) 29. Total 50.
+Counts: Science in Lean covers 25. Other Lean work covers 0. Neither covers (the gap) 25. Total 50.
 
 Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
 
@@ -41,15 +41,15 @@ Unverified note: Mathlib holds general probability and statistics. No Lean libra
 | 18 | Antibiotic choice by sensitivity test | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave5, Antibiotic, Sensitivity, sensitivityOf, isEffective, chosenAntibiotic, chosen_is_sensitive, penicillin_is_resistant, fluoroquinolone_is_resistant, chosen_antibiotic_effective, resistant_drugs_not_effective, chosen_differs_from_resistant |
 | 19 | Sepsis warning score | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave5, sepsisScore, sepsisThreshold, sepsisAlert, exampleSepsisScore, example_sepsis_score_value, example_sepsis_triggers_alert, low_score_no_alert, threshold_score_alerts, below_threshold_no_alert, example_score_above_threshold |
 | 20 | Herd protection threshold | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave5, basicReproductionNumber, herdThresholdPercent, effectiveRScaled, immuneNeeded, herd_threshold_value, at_threshold_effective_r_is_one, above_threshold_spread_dies, below_threshold_spread_grows, immune_needed_in_1000, no_coverage_full_spread |
-| 21 | Resistance from an incomplete course | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 21 | Resistance from an incomplete course | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave6, fullCourseDays, survivorsAfterCourse, resistantPercent, courseComplete, full_course_no_survivors, half_course_survivors, incomplete_course_leaves_survivors, complete_course_no_resistance, half_course_resistant_half, no_doses_all_survive, shorter_course_more_resistant, full_course_is_complete, half_course_not_complete |
 
 ## Drugs and dose (8)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 22 | Dose response curve form | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 23 | Drug half-life and clearance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 24 | Therapeutic window width | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 22 | Dose response curve form | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave6, doseResponsePercent, ec50DoseMg, saturatingDoseMg, zero_dose_zero_response, ec50_gives_half_response, saturating_dose_full_response, above_saturating_stays_full, response_capped_at_100, dose_response_monotone, response_rises_before_saturation |
+| 23 | Drug half-life and clearance | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave6, drugAfterHalfLives, amountCleared, no_half_life_keeps_amount, one_half_life_halves, two_half_lives_quarter, three_half_lives_eighth, four_half_lives_give_50, half_life_step_halves, cleared_after_three_periods, cleared_after_four_periods, nothing_cleared_at_start, amount_falls_each_period |
+| 24 | Therapeutic window width | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave6, minEffectiveLevel, maxSafeLevel, therapeuticWidth, inTherapeuticWindow, therapeutic_width_value, therapeutic_width_positive, window_bounds_add_up, level_30_in_window, level_5_below_window, level_60_above_window, window_endpoints_inside, window_is_proper_interval |
 | 25 | First pass metabolism share | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 26 | Drug interaction adds risk | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 27 | Weight based dose scaling | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
