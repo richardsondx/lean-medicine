@@ -462,4 +462,138 @@ theorem doubling_multiplies_by_two (initial n : Nat) :
 theorem growth_positive_after_doublings :
     0 < cellsAfterDoublings 1 5 := by decide
 
+/-- Problem 13: Autoimmune target error.
+A healthy immune system tolerates the body's own tissue
+and attacks foreign pathogens. In an autoimmune error the
+system attacks its own tissue as if it were foreign, so
+the response to self tissue is attack instead of tolerate,
+while the response to a foreign pathogen stays attack. -/
+inductive AntigenSource where
+  | selfTissue | foreignPathogen
+  deriving DecidableEq, Repr
+
+inductive ImmuneAction where
+  | attack | tolerate
+  deriving DecidableEq, Repr
+
+def healthyAction : AntigenSource → ImmuneAction
+  | .selfTissue => .tolerate
+  | .foreignPathogen => .attack
+
+def autoimmuneAction : AntigenSource → ImmuneAction
+  | .selfTissue => .attack
+  | .foreignPathogen => .attack
+
+theorem healthy_tolerates_self :
+    healthyAction .selfTissue = .tolerate := rfl
+theorem healthy_attacks_foreign :
+    healthyAction .foreignPathogen = .attack := rfl
+theorem autoimmune_attacks_self :
+    autoimmuneAction .selfTissue = .attack := rfl
+theorem autoimmune_still_attacks_foreign :
+    autoimmuneAction .foreignPathogen = .attack := rfl
+theorem autoimmune_is_target_error :
+    autoimmuneAction .selfTissue ≠ healthyAction .selfTissue := by decide
+theorem healthy_has_no_target_error :
+    healthyAction .selfTissue ≠ .attack := by decide
+
+/-- Problem 14: Tissue repair phases.
+After a wound, tissue repair proceeds in a fixed order:
+hemostasis stops the bleeding, inflammation clears debris,
+proliferation builds new tissue, and remodeling strengthens
+it. Each phase comes before the next and remodeling is
+the last phase. -/
+inductive RepairPhase where
+  | hemostasis | inflammation | proliferation | remodeling
+  deriving DecidableEq, Repr
+
+def repairPhases : List RepairPhase :=
+  [.hemostasis, .inflammation, .proliferation, .remodeling]
+
+def repairPhasePos : RepairPhase → Nat
+  | .hemostasis => 0
+  | .inflammation => 1
+  | .proliferation => 2
+  | .remodeling => 3
+
+def nextRepairPhase : RepairPhase → RepairPhase
+  | .hemostasis => .inflammation
+  | .inflammation => .proliferation
+  | .proliferation => .remodeling
+  | .remodeling => .remodeling
+
+theorem repair_phases_length : repairPhases.length = 4 := rfl
+theorem repair_starts_at_hemostasis :
+    repairPhases.head? = some .hemostasis := rfl
+theorem hemostasis_before_inflammation :
+    repairPhasePos .hemostasis
+      < repairPhasePos .inflammation := by decide
+theorem proliferation_before_remodeling :
+    repairPhasePos .proliferation
+      < repairPhasePos .remodeling := by decide
+theorem remodeling_is_last_repair :
+    repairPhasePos .hemostasis < repairPhasePos .remodeling ∧
+    repairPhasePos .proliferation
+      < repairPhasePos .remodeling := by decide
+theorem inflammation_leads_to_proliferation :
+    nextRepairPhase .inflammation = .proliferation := rfl
+
+/-- Problem 15: Pathogen growth in a host.
+A pathogen population that doubles in each generation
+grows by powers of two. Starting from one unit, after n
+generations there are 2 to the power n units: 1 after no
+generation, 2 after one, and 16 after four. Immune
+clearance subtracts from the count, so a cleared count
+is smaller than the grown count. -/
+def pathogensAfterGenerations (initial : Nat) : Nat → Nat
+  | 0 => initial
+  | n + 1 => 2 * pathogensAfterGenerations initial n
+
+def pathogensAfterClearance (count cleared : Nat) : Nat :=
+  count - cleared
+
+theorem no_generation_keeps_count :
+    pathogensAfterGenerations 1 0 = 1 := rfl
+theorem one_generation_doubles :
+    pathogensAfterGenerations 1 1 = 2 := rfl
+theorem four_generations_give_sixteen :
+    pathogensAfterGenerations 1 4 = 16 := rfl
+theorem pathogen_doubling_multiplies_by_two (initial n : Nat) :
+    pathogensAfterGenerations initial (n + 1)
+      = 2 * pathogensAfterGenerations initial n := rfl
+theorem pathogen_growth_positive :
+    0 < pathogensAfterGenerations 1 5 := by decide
+theorem clearance_reduces_pathogens :
+    pathogensAfterClearance (pathogensAfterGenerations 1 4) 6 = 10 ∧
+    pathogensAfterClearance (pathogensAfterGenerations 1 4) 6
+      < pathogensAfterGenerations 1 4 := by decide
+
+/-- Problem 16: Fever response curve.
+In a fever the set point is raised, so body temperature
+climbs from the normal 37 degrees, peaks at 39 degrees,
+then falls back to normal as the set point drops. The
+recorded curve over five hours is 37, 38, 39, 39, 38,
+and then 37 again. -/
+def feverNormalTemp : Int := 37
+def feverSetPoint : Int := 39
+
+def feverTempAt : Nat → Int
+  | 0 => 37
+  | 1 => 38
+  | 2 => 39
+  | 3 => 39
+  | 4 => 38
+  | _ => 37
+
+theorem fever_starts_normal : feverTempAt 0 = feverNormalTemp := rfl
+theorem fever_rises_at_one_hour : feverTempAt 1 = 38 := rfl
+theorem fever_peaks_at_set_point : feverTempAt 2 = feverSetPoint := rfl
+theorem fever_peak_above_normal :
+    feverTempAt 0 < feverTempAt 2 := by decide
+theorem fever_falls_by_four_hours :
+    feverTempAt 4 = 38 ∧ feverTempAt 4 < feverTempAt 2 := by decide
+theorem fever_returns_to_normal : feverTempAt 5 = feverNormalTemp := rfl
+theorem fever_set_point_raised : feverNormalTemp < feverSetPoint := by
+  decide
+
 end Medicine.Core
