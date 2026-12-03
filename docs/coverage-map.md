@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-medicine.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 33. Other Lean work covers 0. Neither covers (the gap) 17. Total 50.
+Counts: Science in Lean covers 37. Other Lean work covers 0. Neither covers (the gap) 13. Total 50.
 
 Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
 
@@ -64,15 +64,15 @@ Unverified note: Mathlib holds general probability and statistics. No Lean libra
 | 31 | Sensitivity from outcome counts | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave8, sensitivityPercent, exampleSensitivityPercent, sensitivity_example_value, sensitivity_perfect, sensitivity_zero, sensitivity_at_most_100, sensitivity_positive_when_cases_found, more_missed_lowers_sensitivity, sensitivity_diseased_total |
 | 32 | Specificity from outcome counts | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave8, specificityPercent, exampleSpecificityPercent, specificity_example_value, specificity_perfect, specificity_zero, specificity_at_most_100, specificity_positive_when_healthy_cleared, more_false_alarms_lower_specificity, specificity_healthy_total |
 | 33 | Predictive value depends on prevalence | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave8, predictiveValuePercent, lowPrevTruePositive, lowPrevFalseNegative, lowPrevTrueNegative, lowPrevFalsePositive, highPrevTruePositive, highPrevFalseNegative, highPrevTrueNegative, highPrevFalsePositive, lowPrevPredictiveValue, highPrevPredictiveValue, low_prev_predictive_value, high_prev_predictive_value, same_test_same_sensitivity, same_test_same_specificity, predictive_value_depends_on_prevalence, predictive_value_at_most_100, low_prev_group_total, high_prev_group_total, prevalence_counts_differ |
-| 34 | Reference range central share | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 35 | Blood pressure category order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 36 | Imaging contrast timing | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 34 | Reference range central share | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave9, refRangeLowerTailPermille, refRangeUpperTailPermille, centralSharePermille, centralSharePercent, outsideSharePermille, inReferenceRangeCount, central_share_value, central_share_percent_value, reference_tails_symmetric, central_plus_tails_is_whole, outside_share_value, central_share_positive, in_range_in_1000, central_share_above_tails |
+| 35 | Blood pressure category order | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave9, BloodPressureCategory, bloodPressureCategories, bloodPressureCategoryPos, nextBloodPressureCategory, bloodPressureCategoryFor, blood_pressure_categories_length, blood_pressure_categories_start_normal, normal_before_elevated, elevated_before_stage1, stage1_before_stage2, stage2_is_last_category, normal_leads_to_elevated, reading_110_is_normal, reading_125_is_elevated, reading_135_is_stage1, reading_150_is_stage2, category_order_rises_with_reading |
+| 36 | Imaging contrast timing | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave9, ContrastPhase, contrastPhases, contrastPhasePos, contrastTimeSeconds, nextContrastPhase, contrast_phases_length, contrast_phases_start_at_arterial, arterial_time_value, portal_venous_time_value, delayed_time_value, arterial_before_portal_venous, portal_venous_before_delayed, portal_gap_after_arterial, delayed_gap_after_portal, arterial_leads_to_portal_venous, delayed_is_last_phase |
 
 ## Trials and evidence (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 37 | Random allocation balance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 37 | Random allocation balance | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave9, treatmentAllocated, controlAllocated, allocationImbalance, exampleTrialTotal, treatment_allocated_example, control_allocated_example, allocation_balanced_example, allocation_imbalance_zero_example, allocation_counts_add_up, even_total_splits_evenly, even_total_has_zero_imbalance, larger_trial_keeps_balance |
 | 38 | Blinding removes a bias path | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 39 | Sample size for an effect | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 40 | Confidence interval width rule | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
