@@ -5,6 +5,11 @@ import Init
 
 Textbook results for the first gap problems in the coverage map.
 This file uses Lean core only. Every proof in this file is complete.
+
+21. Resistance from an incomplete course
+22. Dose response curve form
+23. Drug half-life and clearance
+24. Therapeutic window width
 -/
 
 namespace Medicine.Core
@@ -721,5 +726,147 @@ theorem below_threshold_spread_grows :
 theorem immune_needed_in_1000 : immuneNeeded 1000 = 750 := rfl
 theorem no_coverage_full_spread :
     effectiveRScaled 0 = 400 := rfl
+
+/-- Problem 21: Resistance from an incomplete course.
+A full antibiotic course lasts 10 days. Each day of the
+course removes 100 bacteria units and 10 percent of the
+resistant share that an unfinished course would leave.
+Stopping early leaves survivors: after 5 days 500 units
+remain and the resistant share among the survivors is
+50 percent. A complete course leaves no survivors and
+no resistant share, and a shorter course leaves a higher
+resistant share than a longer incomplete course. -/
+def fullCourseDays : Nat := 10
+
+def survivorsAfterCourse (takenDays : Nat) : Nat :=
+  (fullCourseDays - takenDays) * 100
+
+def resistantPercent (takenDays : Nat) : Nat :=
+  (fullCourseDays - takenDays) * 10
+
+def courseComplete (takenDays : Nat) : Bool :=
+  fullCourseDays ≤ takenDays
+
+theorem full_course_no_survivors :
+    survivorsAfterCourse fullCourseDays = 0 := rfl
+theorem half_course_survivors :
+    survivorsAfterCourse 5 = 500 := rfl
+theorem incomplete_course_leaves_survivors :
+    0 < survivorsAfterCourse 5 := by decide
+theorem complete_course_no_resistance :
+    resistantPercent fullCourseDays = 0 := rfl
+theorem half_course_resistant_half :
+    resistantPercent 5 = 50 := rfl
+theorem no_doses_all_survive :
+    survivorsAfterCourse 0 = 1000 := rfl
+theorem shorter_course_more_resistant :
+    resistantPercent 7 < resistantPercent 3 := by decide
+theorem full_course_is_complete :
+    courseComplete fullCourseDays = true := rfl
+theorem half_course_not_complete :
+    courseComplete 5 = false := rfl
+
+/-- Problem 22: Dose response curve form.
+The response to a drug rises with the dose and then
+levels off at a maximum. In this scaled form the
+response percent is the dose in milligrams times 10,
+capped at 100 percent. No dose gives no response, a
+dose of 5 milligrams gives the half maximum response
+of 50 percent, and any dose at or above 10 milligrams
+saturates at 100 percent. A larger dose never gives a
+smaller response. -/
+def doseResponsePercent (doseMg : Nat) : Nat :=
+  min 100 (doseMg * 10)
+
+def ec50DoseMg : Nat := 5
+
+def saturatingDoseMg : Nat := 10
+
+theorem zero_dose_zero_response :
+    doseResponsePercent 0 = 0 := rfl
+theorem ec50_gives_half_response :
+    doseResponsePercent ec50DoseMg = 50 := rfl
+theorem saturating_dose_full_response :
+    doseResponsePercent saturatingDoseMg = 100 := rfl
+theorem above_saturating_stays_full :
+    doseResponsePercent 20 = 100 := rfl
+theorem response_capped_at_100 (doseMg : Nat) :
+    doseResponsePercent doseMg ≤ 100 := by
+  unfold doseResponsePercent
+  exact Nat.min_le_left _ _
+theorem dose_response_monotone {a b : Nat} (h : a ≤ b) :
+    doseResponsePercent a ≤ doseResponsePercent b := by
+  unfold doseResponsePercent
+  omega
+theorem response_rises_before_saturation :
+    doseResponsePercent 2 < doseResponsePercent 8 := by decide
+
+/-- Problem 23: Drug half-life and clearance.
+A drug amount halves in each half-life period. Starting
+from 800 units, one period leaves 400 units, two leave
+200, three leave 100, and four leave 50. Clearance is
+the amount removed, the starting amount minus what
+remains, so after three periods 700 units are cleared
+and after four periods 750 units are cleared. -/
+def drugAfterHalfLives (initial : Nat) : Nat → Nat
+  | 0 => initial
+  | n + 1 => drugAfterHalfLives initial n / 2
+
+def amountCleared (initial periods : Nat) : Nat :=
+  initial - drugAfterHalfLives initial periods
+
+theorem no_half_life_keeps_amount :
+    drugAfterHalfLives 800 0 = 800 := rfl
+theorem one_half_life_halves :
+    drugAfterHalfLives 800 1 = 400 := rfl
+theorem two_half_lives_quarter :
+    drugAfterHalfLives 800 2 = 200 := rfl
+theorem three_half_lives_eighth :
+    drugAfterHalfLives 800 3 = 100 := rfl
+theorem four_half_lives_give_50 :
+    drugAfterHalfLives 800 4 = 50 := rfl
+theorem half_life_step_halves (initial n : Nat) :
+    drugAfterHalfLives initial (n + 1)
+      = drugAfterHalfLives initial n / 2 := rfl
+theorem cleared_after_three_periods :
+    amountCleared 800 3 = 700 := rfl
+theorem cleared_after_four_periods :
+    amountCleared 800 4 = 750 := rfl
+theorem nothing_cleared_at_start :
+    amountCleared 800 0 = 0 := rfl
+theorem amount_falls_each_period :
+    drugAfterHalfLives 800 3 < drugAfterHalfLives 800 2 := by decide
+
+/-- Problem 24: Therapeutic window width.
+A drug level helps only inside its therapeutic window,
+from the minimum effective level of 10 up to the
+maximum safe level of 50. The width of the window is
+50 minus 10, which is 40. A level of 30 sits inside the
+window, a level of 5 sits below it, and a level of 60
+sits above it. Both endpoints of the window are inside
+the window. -/
+def minEffectiveLevel : Nat := 10
+def maxSafeLevel : Nat := 50
+
+def therapeuticWidth : Nat := maxSafeLevel - minEffectiveLevel
+
+def inTherapeuticWindow (level : Nat) : Bool :=
+  minEffectiveLevel ≤ level && level ≤ maxSafeLevel
+
+theorem therapeutic_width_value : therapeuticWidth = 40 := rfl
+theorem therapeutic_width_positive : 0 < therapeuticWidth := by decide
+theorem window_bounds_add_up :
+    minEffectiveLevel + therapeuticWidth = maxSafeLevel := rfl
+theorem level_30_in_window :
+    inTherapeuticWindow 30 = true := rfl
+theorem level_5_below_window :
+    inTherapeuticWindow 5 = false := rfl
+theorem level_60_above_window :
+    inTherapeuticWindow 60 = false := rfl
+theorem window_endpoints_inside :
+    inTherapeuticWindow minEffectiveLevel = true ∧
+    inTherapeuticWindow maxSafeLevel = true := by decide
+theorem window_is_proper_interval :
+    minEffectiveLevel < maxSafeLevel := by decide
 
 end Medicine.Core
