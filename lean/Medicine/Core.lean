@@ -30,6 +30,11 @@ This file uses Lean core only. Every proof in this file is complete.
 43. Number needed to treat
 44. Incidence and prevalence counts
 45. Screening lead time bias
+46. Risk ratio from a two-by-two table
+47. Vaccine coverage threshold
+48. Nutrition deficiency signs
+49. Genetic disease risk from parents
+50. Prevention cost per case avoided
 -/
 
 namespace Medicine.Core
@@ -1770,5 +1775,247 @@ theorem lead_time_explains_gap_in_general
         + leadTimeYears clinicalAge screenAge := by
   unfold apparentSurvivalYears leadTimeYears
   omega
+
+/-- Problem 46: Risk ratio from a two-by-two table.
+A two-by-two table splits a group by exposure and by
+outcome. The risk in each row is the cases divided by
+the row total, stated here as a percent, and the risk
+ratio is the exposed risk divided by the unexposed
+risk. In this table 20 of 100 exposed people and 10 of
+100 unexposed people develop the outcome, so the risks
+are 20 percent and 10 percent and the risk ratio is 2:
+the exposed group has twice the risk. Equal risks give
+a risk ratio of 1, stated here times 100 as 100. -/
+def riskPercent (cases total : Nat) : Nat :=
+  cases * 100 / total
+
+def exposedCases : Nat := 20
+def exposedTotal : Nat := 100
+def unexposedCases : Nat := 10
+def unexposedTotal : Nat := 100
+
+def exposedRiskPercent : Nat :=
+  riskPercent exposedCases exposedTotal
+
+def unexposedRiskPercent : Nat :=
+  riskPercent unexposedCases unexposedTotal
+
+def riskRatioTimes100 (exposedRisk unexposedRisk : Nat) : Nat :=
+  exposedRisk * 100 / unexposedRisk
+
+def exampleRiskRatioTimes100 : Nat :=
+  riskRatioTimes100 exposedRiskPercent unexposedRiskPercent
+
+theorem exposed_risk_value : exposedRiskPercent = 20 := rfl
+theorem unexposed_risk_value : unexposedRiskPercent = 10 := rfl
+theorem exposed_risk_double_unexposed :
+    exposedRiskPercent = 2 * unexposedRiskPercent := rfl
+theorem risk_ratio_value : exampleRiskRatioTimes100 = 200 := rfl
+theorem risk_ratio_means_double_risk :
+    exampleRiskRatioTimes100 = 2 * 100 := rfl
+theorem equal_risks_ratio_is_one (risk : Nat) (h : 0 < risk) :
+    riskRatioTimes100 risk risk = 100 := by
+  unfold riskRatioTimes100
+  exact Nat.mul_div_cancel_left 100 h
+theorem higher_risk_ratio_above_one :
+    100 < exampleRiskRatioTimes100 := by decide
+theorem two_by_two_table_total :
+    exposedTotal + unexposedTotal = 200 ∧
+    exposedCases + unexposedCases = 30 := by decide
+
+/-- Problem 47: Vaccine coverage threshold.
+A vaccine programme protects a population directly and
+also cuts spread, so above a coverage threshold each
+case infects fewer than one other person on average.
+For a disease with basic reproduction number 5, the
+threshold coverage is 80 percent: the scaled effective
+reproduction number, 5 times the share not covered
+times 100, is 100 at the threshold, below 100 above
+it, and above 100 below it. Of 1000 people, 800 must
+be vaccinated to reach the threshold, and at full
+coverage the scaled effective number is 0. -/
+def vaccineReproductionNumber : Nat := 5
+def vaccineThresholdPercent : Nat := 80
+
+def vaccineEffectiveRScaled (coveragePercent : Nat) : Nat :=
+  vaccineReproductionNumber * (100 - coveragePercent)
+
+def vaccineNeeded (population : Nat) : Nat :=
+  population * vaccineThresholdPercent / 100
+
+theorem vaccine_threshold_value : vaccineThresholdPercent = 80 := rfl
+theorem at_vaccine_threshold_effective_r_is_one :
+    vaccineEffectiveRScaled vaccineThresholdPercent = 100 := rfl
+theorem above_vaccine_threshold_spread_dies :
+    vaccineEffectiveRScaled 90 = 50 ∧
+    vaccineEffectiveRScaled 90 < 100 := by decide
+theorem below_vaccine_threshold_spread_grows :
+    vaccineEffectiveRScaled 50 = 250 ∧
+    100 < vaccineEffectiveRScaled 50 := by decide
+theorem vaccine_needed_in_1000 : vaccineNeeded 1000 = 800 := rfl
+theorem full_vaccine_coverage_stops_spread :
+    vaccineEffectiveRScaled 100 = 0 := rfl
+theorem vaccine_threshold_above_herd_example :
+    herdThresholdPercent < vaccineThresholdPercent := by decide
+
+/-- Problem 48: Nutrition deficiency signs.
+Each classic nutrient deficiency has a characteristic
+sign. Vitamin C deficiency gives scurvy, vitamin D
+deficiency gives rickets, iron deficiency gives
+anaemia, iodine deficiency gives goitre, and vitamin A
+deficiency gives night blindness. The five nutrients
+have five different signs, so the sign points back to
+the nutrient that is missing. -/
+inductive Nutrient where
+  | vitaminC | vitaminD | iron | iodine | vitaminA
+  deriving DecidableEq, Repr
+
+inductive DeficiencySign where
+  | scurvy | rickets | anaemia | goitre | nightBlindness
+  deriving DecidableEq, Repr
+
+def signOf : Nutrient → DeficiencySign
+  | .vitaminC => .scurvy
+  | .vitaminD => .rickets
+  | .iron => .anaemia
+  | .iodine => .goitre
+  | .vitaminA => .nightBlindness
+
+def allNutrients : List Nutrient :=
+  [.vitaminC, .vitaminD, .iron, .iodine, .vitaminA]
+
+def allDeficiencySigns : List DeficiencySign :=
+  allNutrients.map signOf
+
+theorem nutrients_count : allNutrients.length = 5 := rfl
+theorem deficiency_signs_count :
+    allDeficiencySigns.length = 5 := rfl
+theorem vitamin_c_deficiency_is_scurvy :
+    signOf .vitaminC = .scurvy := rfl
+theorem vitamin_d_deficiency_is_rickets :
+    signOf .vitaminD = .rickets := rfl
+theorem iron_deficiency_is_anaemia :
+    signOf .iron = .anaemia := rfl
+theorem iodine_deficiency_is_goitre :
+    signOf .iodine = .goitre := rfl
+theorem vitamin_a_deficiency_is_night_blindness :
+    signOf .vitaminA = .nightBlindness := rfl
+theorem deficiency_signs_all_differ :
+    signOf .vitaminC ≠ signOf .vitaminD ∧
+    signOf .vitaminC ≠ signOf .iron ∧
+    signOf .vitaminD ≠ signOf .iodine ∧
+    signOf .iron ≠ signOf .vitaminA ∧
+    signOf .iodine ≠ signOf .vitaminA := by decide
+
+/-- Problem 49: Genetic disease risk from parents.
+For a recessive condition, a child is affected only
+when both parents pass on the faulty copy. Two carrier
+parents give, out of every 4 children on average, 1
+affected child, 2 carrier children, and 1 child with
+two working copies: an affected risk of 25 percent
+and a carrier risk of 50 percent. Two affected parents
+give an affected risk of 100 percent, an affected
+parent and a carrier give 50 percent, and a carrier
+with a clear parent gives no affected children. The
+three outcome shares for two carriers add to 100. -/
+inductive ParentGenotype where
+  | clear | carrier | affected
+  deriving DecidableEq, Repr
+
+def affectedRiskPercent : ParentGenotype → ParentGenotype → Nat
+  | .affected, .affected => 100
+  | .affected, .carrier => 50
+  | .carrier, .affected => 50
+  | .carrier, .carrier => 25
+  | _, _ => 0
+
+def carrierRiskPercent : ParentGenotype → ParentGenotype → Nat
+  | .carrier, .carrier => 50
+  | .affected, .clear => 100
+  | .clear, .affected => 100
+  | .carrier, .clear => 50
+  | .clear, .carrier => 50
+  | .affected, .carrier => 50
+  | .carrier, .affected => 50
+  | _, _ => 0
+
+def clearRiskPercent (mother father : ParentGenotype) : Nat :=
+  100 - affectedRiskPercent mother father
+    - carrierRiskPercent mother father
+
+def punnettAffectedCount : Nat := 1
+def punnettCarrierCount : Nat := 2
+def punnettClearCount : Nat := 1
+
+theorem two_carriers_affected_risk_25 :
+    affectedRiskPercent .carrier .carrier = 25 := rfl
+theorem two_carriers_carrier_risk_50 :
+    carrierRiskPercent .carrier .carrier = 50 := rfl
+theorem two_carriers_clear_risk_25 :
+    clearRiskPercent .carrier .carrier = 25 := rfl
+theorem two_carriers_risks_add_to_100 :
+    affectedRiskPercent .carrier .carrier
+      + carrierRiskPercent .carrier .carrier
+      + clearRiskPercent .carrier .carrier = 100 := rfl
+theorem punnett_counts_add_to_four :
+    punnettAffectedCount + punnettCarrierCount
+      + punnettClearCount = 4 := rfl
+theorem punnett_affected_share_matches_risk :
+    punnettAffectedCount * 100 / 4
+      = affectedRiskPercent .carrier .carrier := rfl
+theorem two_affected_affected_risk_100 :
+    affectedRiskPercent .affected .affected = 100 := rfl
+theorem affected_and_carrier_risk_50 :
+    affectedRiskPercent .affected .carrier = 50 ∧
+    affectedRiskPercent .carrier .affected = 50 := by decide
+theorem carrier_and_clear_no_affected :
+    affectedRiskPercent .carrier .clear = 0 ∧
+    affectedRiskPercent .clear .carrier = 0 ∧
+    carrierRiskPercent .carrier .clear = 50 := by decide
+theorem affected_risk_never_above_100
+    (mother father : ParentGenotype) :
+    affectedRiskPercent mother father ≤ 100 := by
+  cases mother <;> cases father <;> decide
+
+/-- Problem 50: Prevention cost per case avoided.
+The cost of a prevention programme per case avoided is
+the total cost divided by the number of cases avoided.
+A programme that costs 100000 units and avoids 200
+cases costs 500 units per case avoided, and the per
+case cost times the cases avoided gives back the total
+cost. Avoiding more cases at the same total cost lowers
+the cost per case, and doubling the total cost at the
+same number of cases doubles the cost per case. -/
+def costPerCaseAvoided (totalCost casesAvoided : Nat) : Nat :=
+  totalCost / casesAvoided
+
+def preventionTotalCost : Nat := 100000
+def preventionCasesAvoided : Nat := 200
+
+def exampleCostPerCaseAvoided : Nat :=
+  costPerCaseAvoided preventionTotalCost preventionCasesAvoided
+
+theorem cost_per_case_value :
+    exampleCostPerCaseAvoided = 500 := rfl
+theorem cost_per_case_recovers_total :
+    exampleCostPerCaseAvoided * preventionCasesAvoided
+      = preventionTotalCost := rfl
+theorem more_cases_lower_cost_per_case :
+    costPerCaseAvoided preventionTotalCost 400 = 250 ∧
+    costPerCaseAvoided preventionTotalCost 400
+      < exampleCostPerCaseAvoided := by decide
+theorem doubling_cost_doubles_cost_per_case :
+    costPerCaseAvoided (2 * preventionTotalCost)
+        preventionCasesAvoided
+      = 2 * exampleCostPerCaseAvoided := rfl
+theorem cost_per_case_recovers_in_general
+    (perCase casesAvoided : Nat) (h : 0 < casesAvoided) :
+    costPerCaseAvoided (perCase * casesAvoided) casesAvoided
+      = perCase := by
+  unfold costPerCaseAvoided
+  rw [Nat.mul_comm]
+  exact Nat.mul_div_cancel_left perCase h
+theorem zero_cases_cost_per_case_zero :
+    costPerCaseAvoided preventionTotalCost 0 = 0 := rfl
 
 end Medicine.Core

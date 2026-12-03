@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-medicine.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 45. Other Lean work covers 0. Neither covers (the gap) 5. Total 50.
+Counts: Science in Lean covers 50. Other Lean work covers 0. Neither covers (the gap) 0. Total 50.
 
 Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
 
@@ -86,11 +86,11 @@ Unverified note: Mathlib holds general probability and statistics. No Lean libra
 |---|---|---|---|
 | 44 | Incidence and prevalence counts | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03-wave3, incidencePerMille, prevalenceCount, examplePrevalenceCount, incidence_example_value, incidence_zero_new_cases, incidence_at_most_1000_per_mille, prevalence_example_value, prevalence_counts_add_back, prevalence_with_no_changes, new_cases_add_to_prevalence, prevalence_positive_example |
 | 45 | Screening lead time bias | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03-wave3, screenDiagnosisAge, clinicalDiagnosisAge, screenedDeathAge, unscreenedDeathAge, leadTimeYears, apparentSurvivalYears, exampleLeadTime, lead_time_value, survival_after_clinical_diagnosis, survival_after_screen_diagnosis, screening_gap_is_lead_time, death_age_unchanged_by_screening, lead_time_positive_example, no_lead_time_when_same_age, lead_time_explains_gap_in_general |
-| 46 | Risk ratio from a two-by-two table | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 47 | Vaccine coverage threshold | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 48 | Nutrition deficiency signs | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 49 | Genetic disease risk from parents | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 50 | Prevention cost per case avoided | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 46 | Risk ratio from a two-by-two table | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03-wave5, riskPercent, exposedCases, exposedTotal, unexposedCases, unexposedTotal, exposedRiskPercent, unexposedRiskPercent, riskRatioTimes100, exampleRiskRatioTimes100, exposed_risk_value, unexposed_risk_value, exposed_risk_double_unexposed, risk_ratio_value, risk_ratio_means_double_risk, equal_risks_ratio_is_one, higher_risk_ratio_above_one, two_by_two_table_total |
+| 47 | Vaccine coverage threshold | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03-wave5, vaccineReproductionNumber, vaccineThresholdPercent, vaccineEffectiveRScaled, vaccineNeeded, vaccine_threshold_value, at_vaccine_threshold_effective_r_is_one, above_vaccine_threshold_spread_dies, below_vaccine_threshold_spread_grows, vaccine_needed_in_1000, full_vaccine_coverage_stops_spread, vaccine_threshold_above_herd_example |
+| 48 | Nutrition deficiency signs | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03-wave5, Nutrient, DeficiencySign, signOf, allNutrients, allDeficiencySigns, nutrients_count, deficiency_signs_count, vitamin_c_deficiency_is_scurvy, vitamin_d_deficiency_is_rickets, iron_deficiency_is_anaemia, iodine_deficiency_is_goitre, vitamin_a_deficiency_is_night_blindness, deficiency_signs_all_differ |
+| 49 | Genetic disease risk from parents | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03-wave5, ParentGenotype, affectedRiskPercent, carrierRiskPercent, clearRiskPercent, punnettAffectedCount, punnettCarrierCount, punnettClearCount, two_carriers_affected_risk_25, two_carriers_carrier_risk_50, two_carriers_clear_risk_25, two_carriers_risks_add_to_100, punnett_counts_add_to_four, punnett_affected_share_matches_risk, two_affected_affected_risk_100, affected_and_carrier_risk_50, carrier_and_clear_no_affected, affected_risk_never_above_100 |
+| 50 | Prevention cost per case avoided | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-03-wave5, costPerCaseAvoided, preventionTotalCost, preventionCasesAvoided, exampleCostPerCaseAvoided, cost_per_case_value, cost_per_case_recovers_total, more_cases_lower_cost_per_case, doubling_cost_doubles_cost_per_case, cost_per_case_recovers_in_general, zero_cases_cost_per_case_zero |
 
 ## Counting rule
 
