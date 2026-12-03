@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-medicine.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 29. Other Lean work covers 0. Neither covers (the gap) 21. Total 50.
+Counts: Science in Lean covers 33. Other Lean work covers 0. Neither covers (the gap) 17. Total 50.
 
 Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
 
@@ -54,16 +54,16 @@ Unverified note: Mathlib holds general probability and statistics. No Lean libra
 | 26 | Drug interaction adds risk | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave7, riskDrugA, riskDrugB, interactionExtra, combinedRisk, combinedRiskScore, summedRiskScore, combined_risk_value, summed_risk_value, interaction_adds_risk, combined_risk_above_each_drug, combined_risk_is_sum, no_interaction_no_extra, interaction_extra_positive |
 | 27 | Weight based dose scaling | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave7, dosePerKgMg, weightBasedDose, child_dose_value, adult_dose_value, zero_weight_zero_dose, doubling_weight_doubles_dose, heavier_gets_at_least_as_much, dose_scales_with_weight |
 | 28 | Loading dose from distribution volume | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave7, distributionVolumeL, targetConcentrationMgPerL, loadingDose, exampleLoadingDoseMg, loading_dose_value, loading_dose_is_volume_times_target, doubling_volume_doubles_loading_dose, zero_volume_zero_loading_dose, zero_target_zero_loading_dose, larger_volume_at_least_as_much |
-| 29 | Clearance from kidney function | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 29 | Clearance from kidney function | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave8, creatinineClearance, exampleUrineConc, exampleUrineFlow, examplePlasmaConc, exampleClearance, reducedClearanceThreshold, clearanceReduced, example_clearance_value, example_clearance_positive, clearance_with_plasma_one, doubling_flow_doubles_clearance, zero_flow_zero_clearance, higher_plasma_lowers_clearance, normal_clearance_not_reduced, low_clearance_is_reduced |
 
 ## Measurement and diagnosis (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
 | 30 | Test outcome counts, the total | Science in Lean covers | richardsondx/lean-medicine, Floor.lean landed file, OutcomeCounts.total, the empty count total proved equal to zero |
-| 31 | Sensitivity from outcome counts | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 32 | Specificity from outcome counts | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 33 | Predictive value depends on prevalence | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 31 | Sensitivity from outcome counts | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave8, sensitivityPercent, exampleSensitivityPercent, sensitivity_example_value, sensitivity_perfect, sensitivity_zero, sensitivity_at_most_100, sensitivity_positive_when_cases_found, more_missed_lowers_sensitivity, sensitivity_diseased_total |
+| 32 | Specificity from outcome counts | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave8, specificityPercent, exampleSpecificityPercent, specificity_example_value, specificity_perfect, specificity_zero, specificity_at_most_100, specificity_positive_when_healthy_cleared, more_false_alarms_lower_specificity, specificity_healthy_total |
+| 33 | Predictive value depends on prevalence | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave8, predictiveValuePercent, lowPrevTruePositive, lowPrevFalseNegative, lowPrevTrueNegative, lowPrevFalsePositive, highPrevTruePositive, highPrevFalseNegative, highPrevTrueNegative, highPrevFalsePositive, lowPrevPredictiveValue, highPrevPredictiveValue, low_prev_predictive_value, high_prev_predictive_value, same_test_same_sensitivity, same_test_same_specificity, predictive_value_depends_on_prevalence, predictive_value_at_most_100, low_prev_group_total, high_prev_group_total, prevalence_counts_differ |
 | 34 | Reference range central share | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 35 | Blood pressure category order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 36 | Imaging contrast timing | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |

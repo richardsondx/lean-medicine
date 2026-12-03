@@ -14,6 +14,10 @@ This file uses Lean core only. Every proof in this file is complete.
 26. Drug interaction adds risk
 27. Weight based dose scaling
 28. Loading dose from distribution volume
+29. Clearance from kidney function
+31. Sensitivity from outcome counts
+32. Specificity from outcome counts
+33. Predictive value depends on prevalence
 -/
 
 namespace Medicine.Core
@@ -1004,5 +1008,192 @@ theorem larger_volume_at_least_as_much
     (targetMgPerL : Nat) {a b : Nat} (h : a ≤ b) :
     loadingDose a targetMgPerL ≤ loadingDose b targetMgPerL :=
   Nat.mul_le_mul_right targetMgPerL h
+
+/-- Problem 29: Clearance from kidney function.
+The clearance of a substance cleared by the kidneys is
+the urine concentration times the urine flow rate,
+divided by the plasma concentration. It is the volume
+of plasma cleared of the substance each minute. In this
+example the urine concentration is 60, the urine flow
+rate is 2, and the plasma concentration is 1, so the
+clearance is 120 millilitres per minute, a normal kidney
+clearance. A clearance below 60 counts as reduced:
+halving the urine concentration at the same flow gives
+a clearance of 30, which is reduced. Doubling the plasma
+concentration halves the clearance, and no urine flow
+gives no clearance. -/
+def creatinineClearance (urineConc urineFlow plasmaConc : Nat) : Nat :=
+  urineConc * urineFlow / plasmaConc
+
+def exampleUrineConc : Nat := 60
+def exampleUrineFlow : Nat := 2
+def examplePlasmaConc : Nat := 1
+
+def exampleClearance : Nat :=
+  creatinineClearance exampleUrineConc exampleUrineFlow examplePlasmaConc
+
+def reducedClearanceThreshold : Nat := 60
+
+def clearanceReduced (clearance : Nat) : Bool :=
+  clearance < reducedClearanceThreshold
+
+theorem example_clearance_value : exampleClearance = 120 := rfl
+theorem example_clearance_positive : 0 < exampleClearance := by decide
+theorem clearance_with_plasma_one (urineConc urineFlow : Nat) :
+    creatinineClearance urineConc urineFlow 1
+      = urineConc * urineFlow := by
+  unfold creatinineClearance
+  exact Nat.div_one _
+theorem doubling_flow_doubles_clearance :
+    creatinineClearance exampleUrineConc (2 * exampleUrineFlow)
+        examplePlasmaConc
+      = 2 * exampleClearance := rfl
+theorem zero_flow_zero_clearance (urineConc plasmaConc : Nat) :
+    creatinineClearance urineConc 0 plasmaConc = 0 := by
+  simp [creatinineClearance]
+theorem higher_plasma_lowers_clearance :
+    creatinineClearance exampleUrineConc exampleUrineFlow 2 = 60 ∧
+    creatinineClearance exampleUrineConc exampleUrineFlow 2
+      < exampleClearance := by decide
+theorem normal_clearance_not_reduced :
+    clearanceReduced exampleClearance = false := rfl
+theorem low_clearance_is_reduced :
+    clearanceReduced (creatinineClearance 30 1 1) = true ∧
+    creatinineClearance 30 1 1 = 30 := by decide
+
+/-- Problem 31: Sensitivity from outcome counts.
+The sensitivity of a test is the share of diseased
+people the test catches: the true positives divided by
+all diseased people, the true positives plus the false
+negatives, stated here as a percent. A test that finds
+90 of 100 diseased people and misses 10 has a
+sensitivity of 90 percent. A test that misses nobody
+has a sensitivity of 100 percent, a test that finds
+nobody has a sensitivity of 0 percent, and no test has
+a sensitivity above 100 percent. -/
+def sensitivityPercent (truePositive falseNegative : Nat) : Nat :=
+  truePositive * 100 / (truePositive + falseNegative)
+
+def exampleSensitivityPercent : Nat := sensitivityPercent 90 10
+
+theorem sensitivity_example_value :
+    exampleSensitivityPercent = 90 := rfl
+theorem sensitivity_perfect (truePositive : Nat)
+    (h : 0 < truePositive) :
+    sensitivityPercent truePositive 0 = 100 := by
+  unfold sensitivityPercent
+  simp only [Nat.add_zero]
+  exact Nat.mul_div_cancel_left 100 h
+theorem sensitivity_zero (falseNegative : Nat) :
+    sensitivityPercent 0 falseNegative = 0 := by
+  simp [sensitivityPercent]
+theorem sensitivity_at_most_100 (truePositive falseNegative : Nat) :
+    sensitivityPercent truePositive falseNegative ≤ 100 := by
+  unfold sensitivityPercent
+  apply Nat.div_le_of_le_mul
+  omega
+theorem sensitivity_positive_when_cases_found :
+    0 < sensitivityPercent 90 10 := by decide
+theorem more_missed_lowers_sensitivity :
+    sensitivityPercent 50 50 < sensitivityPercent 90 10 := by decide
+theorem sensitivity_diseased_total :
+    90 + 10 = 100 := rfl
+
+/-- Problem 32: Specificity from outcome counts.
+The specificity of a test is the share of healthy
+people the test clears: the true negatives divided by
+all healthy people, the true negatives plus the false
+positives, stated here as a percent. A test that clears
+95 of 100 healthy people and falsely flags 5 has a
+specificity of 95 percent. A test that flags nobody
+healthy has a specificity of 100 percent, a test that
+clears nobody has a specificity of 0 percent, and no
+test has a specificity above 100 percent. -/
+def specificityPercent (trueNegative falsePositive : Nat) : Nat :=
+  trueNegative * 100 / (trueNegative + falsePositive)
+
+def exampleSpecificityPercent : Nat := specificityPercent 95 5
+
+theorem specificity_example_value :
+    exampleSpecificityPercent = 95 := rfl
+theorem specificity_perfect (trueNegative : Nat)
+    (h : 0 < trueNegative) :
+    specificityPercent trueNegative 0 = 100 := by
+  unfold specificityPercent
+  simp only [Nat.add_zero]
+  exact Nat.mul_div_cancel_left 100 h
+theorem specificity_zero (falsePositive : Nat) :
+    specificityPercent 0 falsePositive = 0 := by
+  simp [specificityPercent]
+theorem specificity_at_most_100 (trueNegative falsePositive : Nat) :
+    specificityPercent trueNegative falsePositive ≤ 100 := by
+  unfold specificityPercent
+  apply Nat.div_le_of_le_mul
+  omega
+theorem specificity_positive_when_healthy_cleared :
+    0 < specificityPercent 95 5 := by decide
+theorem more_false_alarms_lower_specificity :
+    specificityPercent 50 50 < specificityPercent 95 5 := by decide
+theorem specificity_healthy_total :
+    95 + 5 = 100 := rfl
+
+/-- Problem 33: Predictive value depends on prevalence.
+The positive predictive value of a test is the share of
+positive results that are true: the true positives
+divided by all positives, stated here as a percent. It
+is not fixed by the test alone. The same test, with a
+sensitivity of 90 percent and a specificity of 90
+percent in both groups of 1000 people, gives a
+predictive value of only 8 percent where 10 people are
+diseased, and 90 percent where 500 people are diseased.
+At low prevalence most positives are false alarms, so
+the predictive value depends on the prevalence. -/
+def predictiveValuePercent (truePositive falsePositive : Nat) : Nat :=
+  truePositive * 100 / (truePositive + falsePositive)
+
+def lowPrevTruePositive : Nat := 9
+def lowPrevFalseNegative : Nat := 1
+def lowPrevTrueNegative : Nat := 891
+def lowPrevFalsePositive : Nat := 99
+
+def highPrevTruePositive : Nat := 450
+def highPrevFalseNegative : Nat := 50
+def highPrevTrueNegative : Nat := 450
+def highPrevFalsePositive : Nat := 50
+
+def lowPrevPredictiveValue : Nat :=
+  predictiveValuePercent lowPrevTruePositive lowPrevFalsePositive
+
+def highPrevPredictiveValue : Nat :=
+  predictiveValuePercent highPrevTruePositive highPrevFalsePositive
+
+theorem low_prev_predictive_value : lowPrevPredictiveValue = 8 := rfl
+theorem high_prev_predictive_value :
+    highPrevPredictiveValue = 90 := rfl
+theorem same_test_same_sensitivity :
+    sensitivityPercent lowPrevTruePositive lowPrevFalseNegative
+      = sensitivityPercent highPrevTruePositive
+          highPrevFalseNegative := rfl
+theorem same_test_same_specificity :
+    specificityPercent lowPrevTrueNegative lowPrevFalsePositive
+      = specificityPercent highPrevTrueNegative
+          highPrevFalsePositive := rfl
+theorem predictive_value_depends_on_prevalence :
+    lowPrevPredictiveValue < highPrevPredictiveValue := by decide
+theorem predictive_value_at_most_100
+    (truePositive falsePositive : Nat) :
+    predictiveValuePercent truePositive falsePositive ≤ 100 := by
+  unfold predictiveValuePercent
+  apply Nat.div_le_of_le_mul
+  omega
+theorem low_prev_group_total :
+    lowPrevTruePositive + lowPrevFalseNegative
+      + lowPrevTrueNegative + lowPrevFalsePositive = 1000 := rfl
+theorem high_prev_group_total :
+    highPrevTruePositive + highPrevFalseNegative
+      + highPrevTrueNegative + highPrevFalsePositive = 1000 := rfl
+theorem prevalence_counts_differ :
+    lowPrevTruePositive + lowPrevFalseNegative = 10 ∧
+    highPrevTruePositive + highPrevFalseNegative = 500 := by decide
 
 end Medicine.Core
