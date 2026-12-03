@@ -18,6 +18,10 @@ This file uses Lean core only. Every proof in this file is complete.
 31. Sensitivity from outcome counts
 32. Specificity from outcome counts
 33. Predictive value depends on prevalence
+34. Reference range central share
+35. Blood pressure category order
+36. Imaging contrast timing
+37. Random allocation balance
 -/
 
 namespace Medicine.Core
@@ -1195,5 +1199,221 @@ theorem high_prev_group_total :
 theorem prevalence_counts_differ :
     lowPrevTruePositive + lowPrevFalseNegative = 10 ∧
     highPrevTruePositive + highPrevFalseNegative = 500 := by decide
+
+/-- Problem 34: Reference range central share.
+A reference range for a healthy population is the central
+95 percent of the values: it leaves out the lowest
+2.5 percent and the highest 2.5 percent. Stated in parts
+per thousand, each tail is 25 and the central share is
+950, which is 95 percent. Of 1000 healthy people, 950
+fall inside the range and 50 fall outside it, 25 at each
+end. The central share is larger than both tails put
+together. -/
+def refRangeLowerTailPermille : Nat := 25
+def refRangeUpperTailPermille : Nat := 25
+
+def centralSharePermille : Nat :=
+  1000 - refRangeLowerTailPermille - refRangeUpperTailPermille
+
+def centralSharePercent : Nat := centralSharePermille / 10
+
+def outsideSharePermille : Nat :=
+  refRangeLowerTailPermille + refRangeUpperTailPermille
+
+def inReferenceRangeCount (total : Nat) : Nat :=
+  total * centralSharePermille / 1000
+
+theorem central_share_value : centralSharePermille = 950 := rfl
+theorem central_share_percent_value : centralSharePercent = 95 := rfl
+theorem reference_tails_symmetric :
+    refRangeLowerTailPermille = refRangeUpperTailPermille := rfl
+theorem central_plus_tails_is_whole :
+    centralSharePermille + outsideSharePermille = 1000 := rfl
+theorem outside_share_value : outsideSharePermille = 50 := rfl
+theorem central_share_positive : 0 < centralSharePermille := by decide
+theorem in_range_in_1000 : inReferenceRangeCount 1000 = 950 := rfl
+theorem central_share_above_tails :
+    outsideSharePermille < centralSharePermille := by decide
+
+/-- Problem 35: Blood pressure category order.
+Blood pressure readings fall into categories in a fixed
+order set by the systolic value: normal below 120,
+elevated from 120 to 129, stage 1 hypertension from 130
+to 139, and stage 2 hypertension at 140 and above. Each
+category comes after the one before it, a reading of 110
+is normal, a reading of 125 is elevated, a reading of
+135 is stage 1, and a reading of 150 is stage 2. -/
+inductive BloodPressureCategory where
+  | normal | elevated | stage1 | stage2
+  deriving DecidableEq, Repr
+
+def bloodPressureCategories : List BloodPressureCategory :=
+  [.normal, .elevated, .stage1, .stage2]
+
+def bloodPressureCategoryPos : BloodPressureCategory → Nat
+  | .normal => 0
+  | .elevated => 1
+  | .stage1 => 2
+  | .stage2 => 3
+
+def nextBloodPressureCategory :
+    BloodPressureCategory → BloodPressureCategory
+  | .normal => .elevated
+  | .elevated => .stage1
+  | .stage1 => .stage2
+  | .stage2 => .stage2
+
+def bloodPressureCategoryFor (systolic : Nat) :
+    BloodPressureCategory :=
+  if systolic < 120 then .normal
+  else if systolic < 130 then .elevated
+  else if systolic < 140 then .stage1
+  else .stage2
+
+theorem blood_pressure_categories_length :
+    bloodPressureCategories.length = 4 := rfl
+theorem blood_pressure_categories_start_normal :
+    bloodPressureCategories.head? = some .normal := rfl
+theorem normal_before_elevated :
+    bloodPressureCategoryPos .normal
+      < bloodPressureCategoryPos .elevated := by decide
+theorem elevated_before_stage1 :
+    bloodPressureCategoryPos .elevated
+      < bloodPressureCategoryPos .stage1 := by decide
+theorem stage1_before_stage2 :
+    bloodPressureCategoryPos .stage1
+      < bloodPressureCategoryPos .stage2 := by decide
+theorem stage2_is_last_category :
+    bloodPressureCategoryPos .normal
+        < bloodPressureCategoryPos .stage2 ∧
+    bloodPressureCategoryPos .elevated
+        < bloodPressureCategoryPos .stage2 ∧
+    bloodPressureCategoryPos .stage1
+      < bloodPressureCategoryPos .stage2 := by decide
+theorem normal_leads_to_elevated :
+    nextBloodPressureCategory .normal = .elevated := rfl
+theorem reading_110_is_normal :
+    bloodPressureCategoryFor 110 = .normal := rfl
+theorem reading_125_is_elevated :
+    bloodPressureCategoryFor 125 = .elevated := rfl
+theorem reading_135_is_stage1 :
+    bloodPressureCategoryFor 135 = .stage1 := rfl
+theorem reading_150_is_stage2 :
+    bloodPressureCategoryFor 150 = .stage2 := rfl
+theorem category_order_rises_with_reading :
+    bloodPressureCategoryPos (bloodPressureCategoryFor 110)
+      < bloodPressureCategoryPos (bloodPressureCategoryFor 150) := by
+  decide
+
+/-- Problem 36: Imaging contrast timing.
+After a contrast injection, imaging phases occur at
+fixed times: the arterial phase at about 30 seconds,
+the portal venous phase at about 70 seconds, and the
+delayed phase at about 180 seconds. The phases occur in
+that order. The portal venous phase comes 40 seconds
+after the arterial phase, and the delayed phase comes
+110 seconds after the portal venous phase. -/
+inductive ContrastPhase where
+  | arterial | portalVenous | delayed
+  deriving DecidableEq, Repr
+
+def contrastPhases : List ContrastPhase :=
+  [.arterial, .portalVenous, .delayed]
+
+def contrastPhasePos : ContrastPhase → Nat
+  | .arterial => 0
+  | .portalVenous => 1
+  | .delayed => 2
+
+def contrastTimeSeconds : ContrastPhase → Nat
+  | .arterial => 30
+  | .portalVenous => 70
+  | .delayed => 180
+
+def nextContrastPhase : ContrastPhase → ContrastPhase
+  | .arterial => .portalVenous
+  | .portalVenous => .delayed
+  | .delayed => .delayed
+
+theorem contrast_phases_length : contrastPhases.length = 3 := rfl
+theorem contrast_phases_start_at_arterial :
+    contrastPhases.head? = some .arterial := rfl
+theorem arterial_time_value :
+    contrastTimeSeconds .arterial = 30 := rfl
+theorem portal_venous_time_value :
+    contrastTimeSeconds .portalVenous = 70 := rfl
+theorem delayed_time_value :
+    contrastTimeSeconds .delayed = 180 := rfl
+theorem arterial_before_portal_venous :
+    contrastPhasePos .arterial
+      < contrastPhasePos .portalVenous ∧
+    contrastTimeSeconds .arterial
+      < contrastTimeSeconds .portalVenous := by decide
+theorem portal_venous_before_delayed :
+    contrastPhasePos .portalVenous
+      < contrastPhasePos .delayed ∧
+    contrastTimeSeconds .portalVenous
+      < contrastTimeSeconds .delayed := by decide
+theorem portal_gap_after_arterial :
+    contrastTimeSeconds .portalVenous
+      - contrastTimeSeconds .arterial = 40 := rfl
+theorem delayed_gap_after_portal :
+    contrastTimeSeconds .delayed
+      - contrastTimeSeconds .portalVenous = 110 := rfl
+theorem arterial_leads_to_portal_venous :
+    nextContrastPhase .arterial = .portalVenous := rfl
+theorem delayed_is_last_phase :
+    contrastPhasePos .arterial < contrastPhasePos .delayed ∧
+    contrastPhasePos .portalVenous
+      < contrastPhasePos .delayed := by decide
+
+/-- Problem 37: Random allocation balance.
+A trial with one to one random allocation splits its
+participants evenly between the treatment group and the
+control group in expectation. Of 100 participants, 50
+go to treatment and 50 go to control, so the imbalance
+between the groups is 0. For any even total of twice n
+participants, each group gets n, and the two group
+counts always add back up to the total. -/
+def treatmentAllocated (total : Nat) : Nat := total / 2
+
+def controlAllocated (total : Nat) : Nat :=
+  total - treatmentAllocated total
+
+def allocationImbalance (total : Nat) : Nat :=
+  (treatmentAllocated total - controlAllocated total)
+    + (controlAllocated total - treatmentAllocated total)
+
+def exampleTrialTotal : Nat := 100
+
+theorem treatment_allocated_example :
+    treatmentAllocated exampleTrialTotal = 50 := rfl
+theorem control_allocated_example :
+    controlAllocated exampleTrialTotal = 50 := rfl
+theorem allocation_balanced_example :
+    treatmentAllocated exampleTrialTotal
+      = controlAllocated exampleTrialTotal := rfl
+theorem allocation_imbalance_zero_example :
+    allocationImbalance exampleTrialTotal = 0 := rfl
+theorem allocation_counts_add_up (total : Nat) :
+    treatmentAllocated total + controlAllocated total = total :=
+  Nat.add_sub_cancel' (Nat.div_le_self total 2)
+theorem even_total_splits_evenly (n : Nat) :
+    treatmentAllocated (2 * n) = n ∧
+    controlAllocated (2 * n) = n := by
+  constructor
+  · unfold treatmentAllocated
+    omega
+  · unfold controlAllocated treatmentAllocated
+    omega
+theorem even_total_has_zero_imbalance (n : Nat) :
+    allocationImbalance (2 * n) = 0 := by
+  unfold allocationImbalance
+  rw [even_total_splits_evenly n |>.1, even_total_splits_evenly n |>.2]
+  simp
+theorem larger_trial_keeps_balance :
+    treatmentAllocated 200 = 100 ∧
+    controlAllocated 200 = 100 ∧
+    allocationImbalance 200 = 0 := by decide
 
 end Medicine.Core
