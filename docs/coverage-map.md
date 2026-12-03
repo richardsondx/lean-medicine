@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-medicine.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 13. Other Lean work covers 0. Neither covers (the gap) 37. Total 50.
+Counts: Science in Lean covers 17. Other Lean work covers 0. Neither covers (the gap) 33. Total 50.
 
 Unverified note: Mathlib holds general probability and statistics. No Lean library start for medicine as a domain was found, so general statistics is not counted as medicine coverage.
 
@@ -28,15 +28,15 @@ Unverified note: Mathlib holds general probability and statistics. No Lean libra
 | 10 | Blood pressure baroreflex | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave3, PressureState, PressureResponse, responseFor, pressureCorrection, pressureCorrectedState, low_pressure_raises, high_pressure_lowers, low_correction_positive, high_correction_negative, baroreflex_always_normal |
 | 11 | Inflammation step order | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave3, InflammationStep, inflammationSteps, inflammationPos, nextInflammationStep, inflammation_length, inflammation_starts_at_vasodilation, vasodilation_before_permeability, migration_before_phagocytosis, resolution_is_last_inflammation, phagocytosis_leads_to_resolution |
 | 12 | Cancer growth doubling | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave3, cellsAfterDoublings, no_doubling_keeps_count, one_doubling_doubles, three_doublings_give_eight, ten_doublings_give_1024, doubling_multiplies_by_two, growth_positive_after_doublings |
-| 13 | Autoimmune target error | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 14 | Tissue repair phases | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 13 | Autoimmune target error | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave4, AntigenSource, ImmuneAction, healthyAction, autoimmuneAction, healthy_tolerates_self, healthy_attacks_foreign, autoimmune_attacks_self, autoimmune_still_attacks_foreign, autoimmune_is_target_error, healthy_has_no_target_error |
+| 14 | Tissue repair phases | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave4, RepairPhase, repairPhases, repairPhasePos, nextRepairPhase, repair_phases_length, repair_starts_at_hemostasis, hemostasis_before_inflammation, proliferation_before_remodeling, remodeling_is_last_repair, inflammation_leads_to_proliferation |
 
 ## Infection and immunity in care (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 15 | Pathogen growth in a host | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 16 | Fever response curve | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 15 | Pathogen growth in a host | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave4, pathogensAfterGenerations, pathogensAfterClearance, no_generation_keeps_count, one_generation_doubles, four_generations_give_sixteen, pathogen_doubling_multiplies_by_two, pathogen_growth_positive, clearance_reduces_pathogens |
+| 16 | Fever response curve | Science in Lean covers | richardsondx/lean-medicine, Core.lean file on branch steward/coverage-2026-12-02-wave4, feverNormalTemp, feverSetPoint, feverTempAt, fever_starts_normal, fever_rises_at_one_hour, fever_peaks_at_set_point, fever_peak_above_normal, fever_falls_by_four_hours, fever_returns_to_normal, fever_set_point_raised |
 | 17 | Vaccine memory protection | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 18 | Antibiotic choice by sensitivity test | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 19 | Sepsis warning score | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
