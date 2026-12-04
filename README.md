@@ -4,13 +4,13 @@
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](https://github.com/leanprover/lean4/releases/tag/v4.36.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Medicine in Lean: definitions for doses, tests, risk, and trials, stated in Lean, with Lean-checked proofs about them. This library states and checks claims. It gives no medical advice.
+Medicine in Lean: definitions for doses, tests, risk, and trials, stated in Lean. This library holds Lean-checked proofs for its bench problems. 48 of its 50 bench proofs are standalone. Lean checks formal proofs of formal statements in this library. It gives no medical advice.
 
 ## Where it sits
 
 | **UPSTREAM** · [Mathlib](https://github.com/leanprover-community/mathlib4) ↑ |
 | --- |
-| Mathlib is the community mathematics library for Lean: probability and statistics. This library does not import Mathlib yet. It uses Lean core only. |
+| Mathlib is the community mathematics library for Lean. This library does not import Mathlib. This library covers: probability and statistics. |
 | **THIS PROGRAM** · [Science in Lean](https://github.com/richardsondx/science-in-lean) |
 | This library is one of the nine libraries of Science in Lean. The floor of medicine comes first. |
 | **ADJACENT** · [Physics in Lean](https://github.com/richardsondx/physics-in-lean) → · [Physlib](https://github.com/leanprover-community/physlib) → · [CSLib](https://github.com/leanprover/cslib) → · [lean-neuroscience](https://github.com/richardsondx/lean-neuroscience) → · [lean-biology](https://github.com/richardsondx/lean-biology) → |
@@ -22,7 +22,7 @@ Libraries in this program for this field: 1. This repo is this program's library
 
 The chart sorts the 50 bench problems for medicine, in 7 subfields. Each problem sits in exactly one set.
 
-- Medicine in Lean covers 50 of the 50 problems on this program's own medicine bench. Covers means the repo states the bench task, or a recorded form of that task's class, and proves it. The full rule is in the Coverage section of this README.
+- Medicine in Lean covers 50 of the 50 problems on this program's own medicine bench. Covers means the repo states the bench task, or a recorded form of that task's class, and proves it.
 - Other Lean work covers: 0 problems.
 - Neither covers (the gap): 0 problems.
 
