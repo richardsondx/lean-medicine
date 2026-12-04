@@ -10,7 +10,7 @@ Medicine in Lean: definitions for doses, tests, risk, and trials, stated in Lean
 
 | **UPSTREAM** · [Mathlib](https://github.com/leanprover-community/mathlib4) ↑ |
 | --- |
-| Mathlib is the community mathematics library for Lean. This library does not import Mathlib. This library covers: probability and statistics. |
+| Mathlib is the community mathematics library for Lean. Mathlib covers many areas, including probability and statistics. This library does not import Mathlib. It uses Lean core only. |
 | **THIS PROGRAM** · [Science in Lean](https://github.com/richardsondx/science-in-lean) |
 | This library is one of the nine libraries of Science in Lean. The floor of medicine comes first. |
 | **ADJACENT** · [Physics in Lean](https://github.com/richardsondx/physics-in-lean) → · [Physlib](https://github.com/leanprover-community/physlib) → · [CSLib](https://github.com/leanprover/cslib) → · [lean-neuroscience](https://github.com/richardsondx/lean-neuroscience) → · [lean-biology](https://github.com/richardsondx/lean-biology) → |
